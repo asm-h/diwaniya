@@ -54,6 +54,8 @@ h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:6px 0 4px;color:var(--
 .row label{color:var(--mut);font-size:15px}
 .row select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
 .empty{color:var(--mut);font-size:14px;margin:10px 0}
+.xfer{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.xfer summary{cursor:pointer;color:var(--teal);font-weight:500;min-height:40px;display:flex;align-items:center}
+#expOut{width:100%;margin-top:8px;font-size:16px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;direction:ltr}
 </style>
 <style>
 .tip{max-width:520px;margin:0 auto 14px;background:light-dark(#fbf3e2,#2a2414);border:1.5px solid light-dark(#ecd9b0,#4a3c1e);border-radius:16px;padding:12px 16px;font-size:15px;line-height:1.75}
@@ -78,6 +80,12 @@ h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:6px 0 4px;color:var(--
   <div class="row"><label for="optSel">خيارات الأجوبة</label><select id="optSel"><option value="show">تظهر مع السؤال</option><option value="hide">مخفية حتى أضغط زر</option></select></div>
   <p class="empty" id="limInfo"></p>
   <p class="empty" id="seenInfo"></p><button class="lnk" id="resetSeen" hidden>أرجع كل الأسئلة من جديد</button>
+  <details class="xfer"><summary>نقل سجل الأسئلة بين الجوالات</summary>
+  <p class="empty">إذا لعبتم من جوال ثاني: انسخ الكود منه، والصقه هنا، فتنعلّم أسئلته عندك إنها انطرحت.</p>
+  <div class="row"><button class="btn" id="expBtn" type="button">نسخ سجل الأسئلة</button></div>
+  <input id="expOut" readonly hidden>
+  <form class="addrow" id="impForm" style="margin-top:10px"><input id="impIn" placeholder="الصق كود سجل الأسئلة" autocomplete="off"><button class="btn pri" type="submit">إضافة</button></form>
+  </details>
   <div class="row" style="margin-top:16px"><button class="btn pri" id="startBtn" style="flex:1">ابدأ المسابقة</button><button class="btn" id="closeSetup" hidden>رجوع للوحة</button></div>
 </section>
 
@@ -1680,10 +1688,16 @@ function show(){const play=S.started&&S.players.length;
   $('setup').hidden=!!play;$('game').hidden=!play;$('tip').hidden=!!play;
   if(play){renderChips();renderBoard();if(S.open&&ALL[S.open]){const id=S.open;S.open=id;$('qtag').textContent='';openQ(id)}}else renderSetup()}
 // فحص التحديث: غيّر رقم BUILD مع كل تعديل يُرفع، فتجلب الصفحة نسختها الأحدث تلقائيًا
-const BUILD='2026-12-04-4';
+const BUILD='2026-12-04-5';
 function checkUpdate(){if(S.open)return;try{fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{const m=h.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;let k='upd-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}).catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 checkUpdate();
+// نقل سجل الأسئلة: كود يمثل كل سؤال ببت واحد بترتيب ثابت
+const IDS=DOMAINS.flatMap(d=>d.qs.map(q=>q.id));
+function expCode(){const n=IDS.length,bytes=new Uint8Array(Math.ceil(n/8));IDS.forEach((id,i)=>{if(S.used[id])bytes[i>>3]|=1<<(i&7)});let s='';bytes.forEach(x=>s+=String.fromCharCode(x));return 'D'+n+'-'+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function impCode(c){const m=String(c).trim().match(/^D(\d+)-([A-Za-z0-9_-]+)$/);if(!m)return -1;if(+m[1]!==IDS.length)return -2;let b=m[2].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';let s;try{s=atob(b)}catch(e){return -1}let k=0;IDS.forEach((id,i)=>{const x=s.charCodeAt(i>>3)||0;if(x&(1<<(i&7))&&!S.used[id]){S.used[id]=true;k++}});save();return k}
+$('expBtn').addEventListener('click',()=>{const c=expCode(),o=$('expOut');o.value=c;o.hidden=false;o.select();try{navigator.clipboard.writeText(c).then(()=>toast('انسخ الكود، أرسله للجوال الثاني'),()=>toast('انسخ الكود من الخانة'))}catch(e){toast('انسخ الكود من الخانة')}$('expBtn').textContent=`تم، فيه ${seenCount()} سؤالًا`});
+$('impForm').addEventListener('submit',e=>{e.preventDefault();const k=impCode($('impIn').value);if(k===-1){toast('الكود غير صحيح، تأكد إنك نسخته كامل');return}if(k===-2){toast('الكود من إصدار مختلف من المسابقة');return}$('impIn').value='';renderSetup();toast(k?`أُضيف ${k} سؤالًا للسجل، وما راح تتكرر`:'كل أسئلة الكود مسجلة عندك من قبل')});
 $('subline').textContent=`${total} سؤالًا من المكتبة الشاملة`;
 show();
 })();
