@@ -54,6 +54,10 @@ h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:6px 0 4px;color:var(--
 .row label{color:var(--mut);font-size:15px}
 .row select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
 .empty{color:var(--mut);font-size:14px;margin:10px 0}
+.doms{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.dhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.dhead h3{margin:0;font-size:17px}#domCount{font-size:14px;color:var(--mut)}#domCount.bad{color:var(--bad)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.dom{min-height:58px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;font-weight:500;font-size:15px;line-height:1.3;text-align:center}
+.dom small{font-size:12px;color:var(--mut);font-weight:400}.dom.on{background:var(--teal);color:light-dark(#fff,#0c1518);border-color:var(--teal)}.dom.on small{color:inherit;opacity:.85}.dom:disabled{opacity:.4}
 .xfer{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.xfer summary{cursor:pointer;color:var(--teal);font-weight:500;min-height:40px;display:flex;align-items:center}
 #expOut{width:100%;margin-top:8px;font-size:16px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;direction:ltr}
 </style>
@@ -79,6 +83,9 @@ h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:6px 0 4px;color:var(--
   <div class="row"><label for="distSel">توزيع الأسئلة على المجالات</label><select id="distSel"><option value="free">حر</option><option value="equal">بالتساوي</option></select></div>
   <div class="row"><label for="optSel">خيارات الأجوبة</label><select id="optSel"><option value="show">تظهر مع السؤال</option><option value="hide">مخفية حتى أضغط زر</option></select></div>
   <p class="empty" id="limInfo"></p>
+  <div class="doms"><div class="dhead"><h3>اختر المجالات</h3><span id="domCount"></span></div>
+  <div class="dgrid" id="domGrid"></div>
+  <div class="row"><button class="btn" id="domRand" type="button">اختيار عشوائي</button><button class="btn ghost" id="domClear" type="button">إلغاء الكل</button></div></div>
   <p class="empty" id="seenInfo"></p><button class="lnk" id="resetSeen" hidden>أرجع كل الأسئلة من جديد</button>
   <details class="xfer"><summary>نقل سجل الأسئلة بين الجوالات</summary>
   <p class="empty">إذا لعبتم من جوال ثاني: انسخ الكود منه، والصقه هنا، فتنعلّم أسئلته عندك إنها انطرحت.</p>
@@ -1578,7 +1585,14 @@ const pname=pid=>(S.players.find(p=>p.id===pid)||{}).name||'';
 // حد الجلسة: يقسم العدد بالتساوي على الدرجات، والزيادة للأسهل
 const LV=[100,200,300];
 const quotaFor=n=>{if(!n)return null;const b=Math.floor(n/3),r=n%3;return {100:b+(r>0?1:0),200:b+(r>1?1:0),300:b}};
-const capFor=n=>n?Math.ceil(n/DOMAINS.length):null;
+// اختيار المجالات: من 4 إلى 10، والافتراضي أول عشرة
+const MINS=4,MAXS=10;
+const DORD=[...DOMAINS].sort((a,b)=>{const i=x=>{const k=ORDER.indexOf(x.name);return k<0?999:k};return i(a)-i(b)});
+const selDoms=()=>Array.isArray(S.doms)?S.doms.filter(n=>DOMAINS.some(d=>d.name===n)):DORD.slice(0,MAXS).map(d=>d.name);
+const SELD=()=>{const s=selDoms();return DORD.filter(d=>s.includes(d.name))};
+const domUnused=d=>d.qs.filter(q=>!S.used[q.id]).length;
+const selTotal=()=>SELD().reduce((a,d)=>a+d.qs.length,0),selUnused=()=>SELD().reduce((a,d)=>a+domUnused(d),0);
+const capFor=n=>n?Math.ceil(n/Math.max(1,selDoms().length)):null;
 const domUsed=d=>Object.keys(S.sess||{}).filter(k=>ALL[k]&&ALL[k].dom===d).length;
 const domLeft=d=>S.cap?Math.max(0,S.cap-domUsed(d)):Infinity;
 const sessCount=v=>Object.keys(S.sess||{}).filter(k=>ALL[k]&&ALL[k].value===v).length;
@@ -1601,7 +1615,18 @@ function renderSetup(){
   $('seenInfo').textContent=seen?`انطرح ${seen} من ${total} سؤالًا في الجلسات السابقة، ولن تتكرر حتى تخلص كلها.`:'';
   $('resetSeen').hidden=!seen||S.started;
   $('startBtn').hidden=S.started;$('closeSetup').hidden=!S.started;
+  renderDoms();
 }
+function renderDoms(){const s=selDoms(),n=s.length;
+  $('domGrid').innerHTML=DORD.map(d=>{const u=domUnused(d),on=s.includes(d.name);return `<button type="button" class="dom${on?' on':''}" data-dom="${esc(d.name)}" ${!u&&!on?'disabled':''} aria-pressed="${on}">${esc(d.name)}<small>${u?`باقي ${u}`:'خلصت أسئلته'}</small></button>`}).join('');
+  $('domCount').textContent=`اخترت ${n} (من ${MINS} إلى ${MAXS})`;$('domCount').classList.toggle('bad',n<MINS||n>MAXS)}
+$('domGrid').addEventListener('click',e=>{const b=e.target.closest('[data-dom]');if(!b||b.disabled)return;const nm=b.dataset.dom;let s=selDoms();
+  if(s.includes(nm))s=s.filter(x=>x!==nm);else{if(s.length>=MAXS)return toast(`أكثر شيء ${MAXS} مجالات`);s.push(nm)}
+  S.doms=s;save();renderSetup()});
+$('domRand').addEventListener('click',()=>{const av=DOMAINS.filter(d=>domUnused(d)).map(d=>d.name);for(let i=av.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[av[i],av[j]]=[av[j],av[i]]}
+  S.doms=av.slice(0,6);save();renderSetup()});
+$('domClear').addEventListener('click',()=>{S.doms=[];save();renderSetup()});
+const domsOk=()=>{const n=selDoms().length;if(n<MINS||n>MAXS){toast(`اختر من ${MINS} إلى ${MAXS} مجالات`);$('domCount').scrollIntoView({block:'center'});return false}return true};
 $('addForm').addEventListener('submit',e=>{e.preventDefault();const n=$('nameIn').value.trim();if(!n)return;
   if(S.players.some(p=>p.name===n)){$('nameIn').select();return}
   S.players.push({id:'p'+Date.now().toString(36),name:n});$('nameIn').value='';save();renderSetup();renderChips();$('nameIn').focus()});
@@ -1613,10 +1638,10 @@ $('optSel').addEventListener('change',e=>{S.optMode=e.target.value;save()});
 $('distSel').addEventListener('change',e=>{S.dist=e.target.value;save();renderSetup()});
 $('limSel').addEventListener('change',e=>{S.limit=+e.target.value;save();renderSetup()});
 $('resetSeen').addEventListener('click',()=>{S.used={};save();renderSetup();toast('رجعت كل الأسئلة')});
-$('startBtn').addEventListener('click',()=>{if(S.players.length<1){$('nameIn').focus();return}
-  const unused=total-seenCount(),qf=quotaFor(S.limit),cf=S.dist==='equal'?capFor(S.limit):null,short=cf?DOMAINS.some(d=>d.qs.filter(q=>!S.used[q.id]).length<cf):qf&&LV.some(v=>Object.values(ALL).filter(q=>q.value===v&&!S.used[q.id]).length<qf[v]);if(unused===0||(S.limit&&unused<S.limit)||short){S.used={};toast('الأسئلة الباقية ما تكفي، فرجعت كل الأسئلة من جديد')}
+$('startBtn').addEventListener('click',()=>{if(S.players.length<1){$('nameIn').focus();return}if(!domsOk())return;
+  const SD=SELD(),unused=selUnused(),qf=quotaFor(S.limit),cf=S.dist==='equal'?capFor(S.limit):null,short=cf?SD.some(d=>domUnused(d)<cf):qf&&LV.some(v=>SD.flatMap(d=>d.qs).filter(q=>q.value===v&&!S.used[q.id]).length<qf[v]);if(unused===0||(S.limit&&unused<S.limit)||short){SD.forEach(d=>d.qs.forEach(q=>delete S.used[q.id]));toast('أسئلة المجالات المختارة ما تكفي، فرجعت أسئلتها من جديد')}
   S.started=true;S.cap=cf;S.quota=cf?null:quotaFor(S.limit);S.sess={};S.endSeen=false;save();show()});
-$('closeSetup').addEventListener('click',()=>{pendingDel=null;show()});
+$('closeSetup').addEventListener('click',()=>{if(!domsOk())return;pendingDel=null;if(S.cap)S.cap=capFor(S.limit);save();show()});
 $('playersBtn').addEventListener('click',()=>{$('setup').hidden=false;$('tip').hidden=false;$('game').hidden=true;renderSetup();scrollTo(0,0)});
 
 // اللوحة والنقاط
@@ -1628,12 +1653,12 @@ function renderChips(){
 }
 function renderBoard(){
   let open=0;
-  $('board').innerHTML=COLS.map(d=>`<div class="col"><h3>${esc(d.name)}${S.cap&&d.qs.length?`<small>باقي ${domLeft(d.name)}</small>`:''}</h3>${d.qs.length?LV.map((v,li)=>{const all=d.qs.filter(q=>q.value===v);if(!all.length)return '';const n=all.filter(q=>!S.used[q.id]).length,ok=lvlLeft(v)>0&&domLeft(d.name)>0,on=n&&ok;if(on)open++;return `<button class="tile l${li+1}${on?'':' gone'}" data-d="${esc(d.name)}" data-v="${v}" ${on?'':'disabled'}><b>${v}</b>${!n?'<i>(خلصت)</i>':!ok?'<i>(اكتملت)</i>':S.quota||S.cap?'':`<i>(باقي ${n})</i>`}</button>`}).join(''):'<div class="soon">قريبًا</div>'}</div>`).join('');
+  $('board').innerHTML=SELD().map(d=>`<div class="col"><h3>${esc(d.name)}${S.cap&&d.qs.length?`<small>باقي ${domLeft(d.name)}</small>`:''}</h3>${d.qs.length?LV.map((v,li)=>{const all=d.qs.filter(q=>q.value===v);if(!all.length)return '';const n=all.filter(q=>!S.used[q.id]).length,ok=lvlLeft(v)>0&&domLeft(d.name)>0,on=n&&ok;if(on)open++;return `<button class="tile l${li+1}${on?'':' gone'}" data-d="${esc(d.name)}" data-v="${v}" ${on?'':'disabled'}><b>${v}</b>${!n?'<i>(خلصت)</i>':!ok?'<i>(اكتملت)</i>':S.quota||S.cap?'':`<i>(باقي ${n})</i>`}</button>`}).join(''):'<div class="soon">قريبًا</div>'}</div>`).join('');
   $('quota').hidden=!S.quota;
   if(S.quota)$('quota').innerHTML='<span style="border:0;background:none">المتبقي في الجلسة:</span>'+LV.map(v=>`<span class="${lvlLeft(v)?'':'done'}"><b>${lvlLeft(v)}</b> أسئلة من فئة ${v}</span>`).join('');
   const sessN=Object.keys(S.sess||{}).filter(k=>ALL[k]).length;
-  const left=S.cap?Math.max(0,S.limit-sessN):S.quota?LV.reduce((a,v)=>a+lvlLeft(v),0):total-seenCount();
-  $('left').textContent=S.quota||S.cap?`باقي ${left} من ${S.limit} سؤالًا في هذه الجلسة`:left?`باقي ${left} من ${total} سؤالًا`:'انتهت الأسئلة كلها';
+  const left=S.cap?Math.max(0,S.limit-sessN):S.quota?LV.reduce((a,v)=>a+lvlLeft(v),0):selUnused();
+  $('left').textContent=S.quota||S.cap?`باقي ${left} من ${S.limit} سؤالًا في هذه الجلسة`:left?`باقي ${left} من ${selTotal()} سؤالًا في المجالات المختارة`:'انتهت أسئلة المجالات المختارة';
   if((!left||!open)&&!S.open&&!S.endSeen){S.endSeen=true;save();showEnd('انتهت الجلسة',true)}
 }
 function showEnd(t,fin){const r=S.players.map(p=>({n:p.name,s:score(p.id)})).sort((a,b)=>b.s-a.s);
@@ -1688,7 +1713,7 @@ function show(){const play=S.started&&S.players.length;
   $('setup').hidden=!!play;$('game').hidden=!play;$('tip').hidden=!!play;
   if(play){renderChips();renderBoard();if(S.open&&ALL[S.open]){const id=S.open;S.open=id;$('qtag').textContent='';openQ(id)}}else renderSetup()}
 // فحص التحديث: غيّر رقم BUILD مع كل تعديل يُرفع، فتجلب الصفحة نسختها الأحدث تلقائيًا
-const BUILD='2026-12-04-5';
+const BUILD='2026-12-05-1';
 function checkUpdate(){if(S.open)return;try{fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{const m=h.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;let k='upd-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}).catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 checkUpdate();
