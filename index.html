@@ -1,0 +1,2514 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ديوانية المعرفة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ودّي عائلي هادئ، مجلس بيت لا قاعة امتحان
+   IDEA: لوحة مسابقة خشبية مقسّمة بمربعات تُقلب، وكل عمود مجال
+   PICTURE: اللوحة نفسها في أعلى الشاشة تحت عنوان صغير
+   COLOUR and TYPE: أرضية كريمية، أخضر مزرقّ داكن، ولمسة ذهبية؛ Readex Pro وAmiri لنصوص الكتب
+   LAYOUT: لوحة النقاط ثابتة أعلى، ثم أعمدة المجالات، والسؤال يفتح شاشة كاملة */
+:root{color-scheme:light dark;--bg:light-dark(#f4f0e8,#10191c);--card:light-dark(#fffdf9,#18252a);--ink:light-dark(#1d2b30,#e9ece8);--mut:light-dark(#6b7478,#9aa8aa);--line:light-dark(#e3ddd1,#2a3a3f);--teal:light-dark(#124c5a,#5fb3c2);--teal2:light-dark(#e4eef0,#1d3940);--gold:light-dark(#b9862f,#e0b25e);--ok:light-dark(#1f7a4f,#4fc78a);--okbg:light-dark(#e3f3ea,#143424);--bad:light-dark(#b2433a,#ef7f74);--badbg:light-dark(#f8e6e3,#3a1d1a)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:6px 0 4px;color:var(--teal);text-wrap:balance;text-align:center}
+.sub{color:var(--mut);text-align:center;margin:0 0 16px;font-size:15px}
+.ver{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.vname{background:var(--teal);color:light-dark(#fff,#0c1518);border-radius:999px;padding:3px 14px;font-weight:700;font-size:15px}
+.vdate{color:var(--teal);font-weight:500;font-size:15px;white-space:nowrap}
+.btn{min-height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:8px 16px;font-weight:500}
+.btn.pri{background:var(--teal);color:light-dark(#fff,#0c1518);border-color:var(--teal);font-weight:700}
+.btn.ghost{background:transparent;border-style:dashed}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;padding:0 8px;font-size:15px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* شاشة كبيرة (تلفزيون أو لابتوب معروض): اللوحة كلها بلا تمرير، وخط أكبر يُقرأ من بعيد */
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>ديوانية المعرفة</h1>
+
+
+<style>
+.setup{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;max-width:520px;margin:0 auto}
+.setup h2{margin:0 0 10px;font-size:19px}
+.addrow{display:flex;gap:8px}
+.addrow input{flex:1;font-size:16px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px}
+.plist{list-style:none;padding:0;margin:12px 0;display:flex;flex-wrap:wrap;gap:8px}
+.plist li{display:flex;align-items:center;gap:4px;background:var(--teal2);border-radius:999px;padding:4px 6px 4px 14px;font-weight:500}
+.plist li span.pts{color:var(--mut);font-size:13px;margin-inline-start:4px}
+.x{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--mut);font-size:20px;line-height:1}
+.x.warn{background:var(--badbg);color:var(--bad);width:auto;border-radius:999px;padding:0 10px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.row label{color:var(--mut);font-size:15px}
+.row select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
+.empty{color:var(--mut);font-size:14px;margin:10px 0}
+</style>
+<style>
+.tip{max-width:520px;margin:0 auto 14px;background:light-dark(#fbf3e2,#2a2414);border:1.5px solid light-dark(#ecd9b0,#4a3c1e);border-radius:16px;padding:12px 16px;font-size:15px;line-height:1.75}
+.tip b{color:var(--teal);display:block;margin-bottom:2px}.tip ol{margin:0;padding-inline-start:20px}
+@media (orientation:landscape) and (max-height:520px){.tip{max-width:none;font-size:13px;line-height:1.6;padding:8px 14px;margin:0 0 8px}}
+</style>
+<aside class="tip" id="tip"><b>لعرض المسابقة على التلفزيون بشكل جيد</b><ol>
+<li>افتح الرابط في سفاري، لا من كروم.</li>
+<li>اضغط زر القائمة في شريط العنوان (أيقونة الخطوط الثلاثة ≡ جنب claude.ai) واختر «إخفاء شريط الأدوات».</li>
+<li>أدر الجوال بالعرض، فتظهر اللوحة كاملة في شاشة واحدة.</li>
+</ol></aside>
+<section class="setup" id="setup" hidden>
+  <h2>المتسابقون</h2>
+  <form class="addrow" id="addForm"><input id="nameIn" placeholder="اكتب اسم المتسابق" maxlength="20" autocomplete="off"><button class="btn pri" type="submit">إضافة</button></form>
+  <ul class="plist" id="setupList"></ul>
+  <p class="empty" id="setupEmpty">أضف اسمين على الأقل ثم ابدأ.</p>
+  <div class="row"><label for="timerSel">المؤقت</label><select id="timerSel"><option value="0">بلا مؤقت</option><option value="15">15 ثانية</option><option value="30">30 ثانية</option><option value="45">45 ثانية</option><option value="60">دقيقة</option></select></div>
+  <div class="row"><label for="limSel">عدد أسئلة الجلسة</label><select id="limSel"><option value="0">بلا حد</option><option value="10">10 أسئلة</option><option value="20">20 سؤالًا</option><option value="30">30 سؤالًا</option><option value="40">40 سؤالًا</option><option value="50">50 سؤالًا</option><option value="60">60 سؤالًا</option><option value="70">70 سؤالًا</option><option value="80">80 سؤالًا</option></select></div>
+  <p class="empty" id="limInfo"></p>
+  <p class="empty" id="seenInfo"></p><button class="lnk" id="resetSeen" hidden>أرجع كل الأسئلة من جديد</button>
+  <div class="row" style="margin-top:16px"><button class="btn pri" id="startBtn" style="flex:1">ابدأ المسابقة</button><button class="btn" id="closeSetup" hidden>رجوع للوحة</button></div>
+</section>
+
+<style>
+.score{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;margin-bottom:6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chip{flex:1 0 92px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:6px 10px;text-align:center}
+.chip b{display:block;font-size:26px;line-height:1.2;color:var(--teal)}
+.chip small{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.chip.lead{border-color:var(--gold);box-shadow:0 0 0 2px light-dark(#f2e3c4,#3a2f17)}
+.tools{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tools .btn{min-height:40px;font-size:14px;padding:4px 12px;border-radius:12px}
+.toast{font-size:13px;color:var(--mut);margin-top:6px;min-height:1em}
+.quota{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 10px}
+.quota span{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:500;font-size:15px}
+.quota span b{color:var(--gold)}.quota span.done{opacity:.5}
+@media (min-width:1200px){.quota span{font-size:22px;padding:6px 20px}}
+</style>
+<section id="game" hidden>
+  <div class="score">
+    <div class="chips" id="chips"></div>
+    <div class="tools"><button class="btn" id="undoBtn">تراجع</button><button class="btn" id="playersBtn">الإعدادات</button><button class="btn" id="resBtn">النتائج</button><button class="btn" id="fsBtn">ملء الشاشة</button></div>
+    <div class="toast" id="toast" aria-live="polite"></div>
+  </div>
+
+<style>
+.board{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media (min-width:700px){.board{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}}
+.col{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:6px}
+.col h3{margin:0;min-height:58px;display:flex;align-items:center;justify-content:center;line-height:1.3;background:var(--teal);color:light-dark(#fff,#0c1518);border-radius:12px;text-align:center;padding:4px 6px;font-size:16px}
+.lvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;margin-bottom:8px}
+.tile{min-height:58px;width:100%;border-radius:12px;border:1.5px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;transition:transform .15s}
+.tile:active{transform:scale(.96)}
+.tile b{font-size:24px;line-height:1.1;color:var(--gold)}
+.tile i{font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tile.l2 b{color:var(--teal)}.tile.l3{background:var(--teal2)}.tile.l3 b{color:var(--bad)}
+.tile.gone{background:transparent;box-shadow:none;border:1.5px dashed light-dark(#cfc6b4,#2c3c41);pointer-events:none;opacity:.55}
+.tile.gone b{color:var(--mut)}
+.soon{grid-column:span 3;border:1.5px dashed light-dark(#cfc6b4,#2c3c41);border-radius:12px;min-height:58px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:15px}
+.left{color:var(--mut);font-size:13px;text-align:center;margin:6px 0 0}
+.end{background:var(--card);border:1.5px solid var(--gold);border-radius:20px;padding:16px;margin:14px 0;text-align:center}
+.end h2{margin:0 0 8px;color:var(--teal)}
+.rank{list-style:none;padding:0;margin:0 auto 12px;max-width:360px;text-align:start}
+.rank li{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line);font-size:17px}
+.rank li:first-child{font-weight:700;color:var(--gold)}
+</style>
+  <div class="end" id="endBox" hidden><h2 id="endTitle">النتائج</h2><ol class="rank" id="rank"></ol><button class="btn" id="hideEnd">إخفاء</button></div>
+  <div class="quota" id="quota" hidden></div>
+  <div class="board" id="board"></div>
+  <p class="left" id="left"></p>
+  <p style="text-align:center"><button class="lnk" id="newBtn">ابدأ جلسة جديدة</button></p>
+</section>
+
+<style>
+.q{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto}
+.qin{max-width:720px;margin:0 auto;padding:14px max(4vw,14px) 40px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.tag{background:var(--teal2);color:var(--teal);border-radius:999px;padding:4px 14px;font-weight:500;font-size:15px}
+.timer{font-size:15px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.timer b{font-size:28px;color:var(--teal);min-width:2ch;text-align:center}
+.timer.over b{color:var(--bad)}
+.timer button{min-height:40px;min-width:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.qtext{font-size:clamp(21px,5vw,26px);font-weight:700;line-height:1.5;margin:0 0 16px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:start;min-height:58px;margin-bottom:10px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);padding:10px 14px;font-size:18px}
+.opt span{font-weight:700;color:var(--mut);width:1.2em}
+.opt.sel{border-color:var(--teal);background:var(--teal2)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.reveal{width:100%;min-height:54px;border-radius:16px;border:2px dashed var(--teal);background:transparent;color:var(--teal);font-weight:700;font-size:18px}
+.ans{border-radius:16px;background:var(--okbg);padding:12px 14px;margin-top:4px}
+.ans .src{font-weight:700;color:var(--ok)}
+.ans .auth{font-size:14px;color:var(--mut)}
+.ans blockquote{font-family:Amiri,serif;font-size:21px;line-height:1.7;margin:8px 0 4px;padding-inline-start:12px;border-inline-start:3px solid var(--gold)}
+.ans .ref{font-size:13px;color:var(--mut)}
+.ans .more{margin-top:4px;font-size:14px}.ans .more summary{display:inline-block;cursor:pointer;color:var(--mut);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:1px 12px;list-style:none;background:var(--card)}.ans .more summary::-webkit-details-marker{display:none}.ans .more[open] summary{margin-bottom:4px}
+.aw{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.aw p{text-align:center;color:var(--mut);margin:0 0 10px;font-size:15px}
+.awg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.awg button{min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:17px}
+.awg button.on{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#0c1518)}
+.next{width:100%;margin-top:14px;min-height:56px;font-size:18px}
+</style>
+<section class="q" id="qv" hidden>
+  <div class="qin">
+    <div class="qtop"><span class="tag" id="qtag"></span><div class="timer" id="timer" hidden><b id="tnum">0</b><button id="tpause">إيقاف</button><button id="treset">إعادة</button></div></div>
+    <div class="qcard">
+      <p class="qtext" id="qtext"></p>
+      <div id="opts"></div>
+      <button class="reveal" id="revealBtn">إظهار الجواب</button>
+      <div class="ans" id="ans" hidden></div>
+      <div class="aw"><p>رصد الدرجة: اضغط على اسم من أجاب صح</p><div class="awg" id="awg"></div></div>
+    </div>
+    <button class="btn pri next" id="backBtn">رجوع للوحة</button>
+    <p style="text-align:center"><button class="lnk" id="returnQ">فتحته بالغلط؟ أرجع السؤال للوحة</button></p>
+  </div>
+</section>
+<style>.foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:13px;line-height:1.8}.foot .ver{margin:0}.foot .vname{font-size:12px;padding:1px 10px;font-weight:500}.foot .vdate{font-size:13px;color:var(--mut);font-weight:400}.foot .sub{margin:0;font-size:13px}@media (min-width:1200px){.foot,.foot .sub,.foot .vdate{font-size:15px}.foot .vname{font-size:14px}}
+/* الجوال بالوضع العرضي (مع انعكاس الشاشة على التلفزيون): اللوحة كاملة في شاشة واحدة بلا تمرير */
+@media (orientation:landscape) and (max-height:520px){
+body{font-size:14px}
+.wrap{max-width:none;padding:4px 10px 14px}
+h1{font-size:17px;margin:0 0 2px}
+.score{display:flex;align-items:center;gap:8px;padding:3px 0;margin-bottom:4px}
+.chips{flex:1;gap:6px;padding:0}
+.chip{flex:1 0 70px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 10px;border-radius:10px}
+.chip b{display:inline;font-size:20px}.chip small{font-size:13px}
+.tools{margin:0;flex-wrap:nowrap;gap:4px}
+.tools .btn{min-height:34px;font-size:12px;padding:2px 8px;border-radius:9px;white-space:nowrap}
+.toast{position:fixed;bottom:6px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 12px;margin:0;z-index:30}
+.toast:empty{display:none}
+.quota{margin:0 0 4px;gap:4px}.quota span{font-size:12px;padding:1px 10px}
+.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+.col{gap:4px}
+.col h3{font-size:13px;min-height:44px;padding:2px 4px;border-radius:8px;line-height:1.25}
+.lvl{margin:0}
+.tile{min-height:44px;border-radius:8px;padding:2px}.tile b{font-size:19px}.tile i{font-size:10px}
+.soon{min-height:44px;font-size:12px}
+.left{margin:2px 0 0;font-size:12px}.lnk{min-height:32px;font-size:13px}
+.end{padding:8px;margin:4px 0}.end h2{font-size:17px;margin:0 0 4px}.rank li{padding:3px 10px;font-size:14px}
+.qin{max-width:none;padding:6px 14px 14px}
+.qtop{margin-bottom:4px}.tag{font-size:12px;padding:1px 10px}
+.timer b{font-size:20px}.timer button{min-height:30px;min-width:30px}
+.qcard{padding:10px 12px;border-radius:14px}
+.qtext{font-size:19px;line-height:1.4;margin:0 0 8px}
+#opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.opt{margin:0;min-height:48px;font-size:15px;padding:6px 10px;border-radius:12px}
+.reveal{min-height:40px;font-size:15px}
+.ans{padding:6px 10px;font-size:13px}.ans blockquote{font-size:16px;margin:4px 0 2px;line-height:1.6}.ans .ref,.ans .auth{font-size:11px}
+.aw{margin-top:8px;padding-top:6px}.aw p{font-size:12px;margin:0 0 4px}
+.awg{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:5px}.awg button{min-height:40px;font-size:14px}
+.next{min-height:42px;margin-top:8px;font-size:15px}
+.setup{padding:12px}.foot{margin-top:10px}
+#game~h1,body:has(#game:not([hidden])) h1{display:none}
+.score{padding:2px 0;margin-bottom:2px}.chip{padding:0 10px}.chip b{font-size:18px}
+.tools .btn{min-height:30px}
+.quota{margin:0 0 3px}.quota span{padding:0 8px;font-size:11px}
+.col h3{min-height:42px}
+.tile{min-height:42px}.tile b{font-size:18px}
+.qtext{font-size:18px;margin-bottom:6px}.opt{min-height:42px}.reveal{min-height:36px}
+.aw{margin-top:6px;padding-top:4px}.aw p{margin-bottom:3px}.awg button{min-height:36px}
+.next{min-height:36px;margin-top:6px}
+.ans{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}.ans .more{flex-basis:auto}.ans .more[open]{flex-basis:100%}.ans blockquote{font-size:15px}
+}</style>
+<footer class="foot">
+<!-- الإصدار: غيّر الاسم والتاريخ هنا عند كل إصدار جديد -->
+<p class="ver"><span class="vname">الإصدار الأول</span><span class="vdate">24 جمادى الآخرة 1448هـ · 4 ديسمبر 2026م</span></p>
+<p class="sub" id="subline">أسئلة من كتب أهل العلم في المكتبة الشاملة</p>
+</footer>
+</div>
+
+<!-- مجالات المسابقة: كل مجال في وسم script مستقل بصيغة ملفات Claude Code نفسها، ويُضاف المجال الجديد بإضافة وسم مثله -->
+<script type="text/markdown" data-domain="القرآن وعلومه">
+# مسابقة عائليّة — جولة: القرآن وعلومه
+
+خمسة عشر سؤالًا: خمسةٌ سهلة (١٠٠ نقطة)، وخمسةٌ متوسّطة (٢٠٠)، وخمسةٌ صعبة (٣٠٠).
+لكلّ سؤالٍ ثلاثةُ خيارات، واحدٌ منها صحيح، وتحته نصُّ الكتاب الذي أُخذ منه الجواب بعزوه.
+
+## الكتب المستعملة
+
+| الكتاب | المؤلّف | المحقّق | رقم الكتاب في الشاملة |
+|---|---|---|---|
+| الإتقان في علوم القرآن | السيوطيّ (ت ٩١١هـ) | محمد أبو الفضل إبراهيم | ١١٧٢٨ |
+| البرهان في علوم القرآن | الزركشيّ (ت ٧٩٤هـ) | محمد أبو الفضل إبراهيم | ١١٤٣٦ |
+
+الكتابان كلٌّ منهما في أربعة أجزاء، وكلُّ ما هنا من الجزء الأوّل منهما. و«ص» هي الصفحة المطبوعة، وترقيمُ الكتابين في الشاملة موافقٌ للمطبوع.
+وطوبق اسمُ كلّ مؤلّفٍ ومحقّقٍ على قائمة «بحث الوالدة/الكتب-والمؤلفون-المحظورون.md»، فلم يرد أحدٌ منهم فيها.
+
+---
+
+## المستوى الأوّل: سهل (١٠٠ نقطة)
+
+### س١ · جمع أبي بكر · ١٠٠ نقطة
+مَن الذي أشار على أبي بكرٍ بجمع القرآن؟
+- أ) عثمان بن عفّان
+- ب) عليّ بن أبي طالب
+- ج) عمر بن الخطّاب
+
+**الجواب:** ج) عمر بن الخطّاب — البرهان، ج١ ص٢٣٣.
+
+> فَقَالَ أَبُو بَكْرٍ إِنَّ عُمَرَ أَتَانِي فَقَالَ إِنَّ الْقَتْلَ قَدِ اسْتَحَرَّ بِيَوْمِ الْيَمَامَةِ بِقُرَّاءِ الْقُرْآنِ وَإِنِّي أَخْشَى أَنْ يَسْتَحِرَّ الْقَتْلُ بِالْمَوَاطِنِ فَيَذْهَبَ كَثِيرٌ مِنَ الْقُرْآنِ وَإِنِّي أَرَى أَنْ تَأْمُرَ بِجَمْعِ الْقُرْآنِ
+> — رقم الكتاب 11436 · رقم الصفحة في الشاملة 250
+
+### س٢ · جمع أبي بكر · ١٠٠ نقطة
+بعد مقتلِ أهلِ أيّ معركةٍ أرسل أبو بكرٍ إلى زيد بن ثابتٍ ليجمع القرآن؟
+- أ) اليمامة
+- ب) بدر
+- ج) أُحُد
+
+**الجواب:** أ) اليمامة — الإتقان، ج١ ص٢٠٣.
+
+> رَوَى الْبُخَارِيُّ فِي صَحِيحِهِ عَنْ زَيْدِ بْنِ ثَابِتٍ قَالَ: أَرْسَلَ إِلَيَّ أَبُو بَكْرٍ مَقْتَلَ أَهْلِ الْيَمَامَةِ
+> — رقم الكتاب 11728 · رقم الصفحة في الشاملة 196
+
+### س٣ · جمع أبي بكر · ١٠٠ نقطة
+مَن الصحابيّ الذي كلّفه أبو بكرٍ بتتبّع القرآن وجمعه، لأنّه كان يكتب الوحيَ لرسول الله ﷺ؟
+- أ) أُبَيّ بن كعب
+- ب) زيد بن ثابت
+- ج) عبد الله بن مسعود
+
+**الجواب:** ب) زيد بن ثابت — الإتقان، ج١ ص٢٠٣.
+
+> قَالَ زَيْدٌ: قَالَ أَبُو بَكْرٍ: إِنَّكَ شَابٌّ عَاقِلٌ لَا نَتَّهِمُكَ وَقَدْ كُنْتَ تَكْتُبُ الْوَحْيَ لِرَسُولِ اللَّهِ ﷺ فَتَتَبَّعِ الْقُرْآنِ فَاجْمَعْهُ
+> — رقم الكتاب 11728 · رقم الصفحة في الشاملة 196
+
+### س٤ · جمع أبي بكر · ١٠٠ نقطة
+قال زيدٌ إنّ تكليفه بجمع القرآن كان أثقلَ عليه من أيّ شيء؟
+- أ) من حمل الماء إلى المدينة
+- ب) من السفر إلى الشام
+- ج) من نقل جبلٍ من الجبال
+
+**الجواب:** ج) من نقل جبلٍ من الجبال — الإتقان، ج١ ص٢٠٣.
+
+> فَوَاللَّهِ لَوْ كَلَّفُونِي نَقْلَ جَبَلٍ مِنَ الْجِبَالِ مَا كَانَ أَثْقَلَ عَلَيَّ مِمَّا أَمَرَنِي بِهِ مِنْ جَمْعِ الْقُرْآنِ
+> — رقم الكتاب 11728 · رقم الصفحة في الشاملة 196
+
+### س٥ · جمع عثمان · ١٠٠ نقطة
+قال عثمانُ لكتبة المصاحف إنّ القرآن نزل بلسانِ مَن؟
+- أ) قريش
+- ب) هُذَيل
+- ج) تميم
+
+**الجواب:** أ) قريش — الإتقان، ج١ ص٢٠٨.
+
+> إِذَا اخْتَلَفْتُمْ أَنْتُمْ وَزَيْدُ بْنُ ثَابِتٍ فِي شَيْءٍ مِنَ الْقُرْآنِ فَاكْتُبُوهُ بِلِسَانِ قُرَيْشٍ فَإِنَّهُ إِنَّمَا نَزَلَ بِلِسَانِهِمْ
+> — رقم الكتاب 11728 · رقم الصفحة في الشاملة 201
+
+---
+
+## المستوى الثاني: متوسّط (٢٠٠ نقطة)
+
+### س٦ · جمع أبي بكر · ٢٠٠ نقطة
+كانت الصحفُ عند أبي بكرٍ حتّى توفّاه الله، ثمّ عند عمر حتّى قُبض، ثمّ عند مَن؟
+- أ) عائشة بنت أبي بكر
+- ب) حفصة بنت عمر
+- ج) زيد بن ثابت
+
+**الجواب:** ب) حفصة بنت عمر — البرهان، ج١ ص٢٣٤.
+
+> فَكَانَتِ الصُّحُفُ عِنْدَ أَبِي بَكْرٍ حَتَّى تَوَفَّاهُ اللَّهُ ثُمَّ عِنْدَ عُمَرَ حَتَّى قُبِضَ ثُمَّ عِنْدَ حَفْصَةَ بِنْتِ عُمَرَ
+> — رقم الكتاب 11436 · رقم الصفحة في الشاملة 251
+
+### س٧ · ترتيب المصحف · ٢٠٠ نقطة
+بين أيّ سورتين قرنَ عثمانُ ولم يكتب بينهما سطرَ «بسم الله الرحمن الرحيم»؟
+- أ) البقرة وآل عمران
+- ب) الفلق والناس
+- ج) الأنفال وبراءة
+
+**الجواب:** ج) الأنفال وبراءة — البرهان، ج١ ص٢٣٤.
+
+> قَالَ ابْنُ عَبَّاسٍ قُلْتُ لِعُثْمَانَ مَا حَمَلَكُمْ أَنْ عَمَدْتُمْ إِلَى الْأَنْفَالِ وَهِيَ مِنَ الْمَثَانِي وَإِلَى بَرَاءَةَ وَهِيَ مِنَ الْمِئِينَ فَقَرَنْتُمْ بَيْنَهُمَا وَلَمْ تَكْتُبُوا بَيْنَهُمَا سَطْرَ بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+> — رقم الكتاب 11436 · رقم الصفحة في الشاملة 251
+
+### س٨ · أدوات الكتابة · ٢٠٠ نقطة
+جمع زيدٌ القرآنَ من «العُسُب»، فما العُسُب؟
+- أ) جريد النخل
+- ب) الحجارة الرقيقة
+- ج) جلود الإبل
+
+**الجواب:** أ) جريد النخل — الإتقان، ج١ ص٢٠٧.
+
+> فَالْعُسُبِ: جَمْعُ عَسِيبٍ وَهُوَ جَرِيدُ النَّخْلِ
+> — رقم الكتاب 11728 · رقم الصفحة في الشاملة 200
+
+### س٩ · جمع عثمان · ٢٠٠ نقطة
+مَن الصحابيّ الذي أفزعه اختلافُ الناس في القراءة، فقدم على عثمان؟
+- أ) أبو موسى الأشعريّ
+- ب) حذيفة بن اليمان
+- ج) سلمان الفارسيّ
+
+**الجواب:** ب) حذيفة بن اليمان — البرهان، ج١ ص٢٣٦.
+
+> أَنَّ حُذَيْفَةَ بْنَ الْيَمَانِ قَدِمَ عَلَى عُثْمَانَ وَكَانَ يُغَازِي أَهْلَ الشَّامِ فِي فَتْحِ أَرْمِينِيَّةَ وَأَذْرَبِيجَانَ مَعَ أَهْلِ الْعِرَاقِ فَأَفْزَعَ حُذَيْفَةَ اخْتِلَافُهُمْ
+> — رقم الكتاب 11436 · رقم الصفحة في الشاملة 253
+
+### س١٠ · جمع أبي بكر · ٢٠٠ نقطة
+نقل الزركشيّ عن أبي عبد الرحمن السُّلَميّ سببَ اعتماد الصدّيق على زيدٍ في الجمع، فما هو؟
+- أ) أنّه شهد العرضةَ الأخيرة
+- ب) أنّه أكبرُ الصحابة سنًّا
+- ج) أنّه من قريش
+
+**الجواب:** أ) أنّه شهد العرضةَ الأخيرة — البرهان، ج١ ص٢٣٧.
+
+> وَكَانَ زَيْدٌ قَدْ شَهِدَ الْعَرْضَةَ الْأَخِيرَةَ وَكَانَ يُقْرِئُ النَّاسَ بِهَا حَتَّى مَاتَ وَلِذَلِكَ اعْتَمَدَهُ الصِّدِّيقُ فِي جَمْعِهِ
+> — رقم الكتاب 11436 · رقم الصفحة في الشاملة 254
+
+---
+
+## المستوى الثالث: صعب (٣٠٠ نقطة)
+
+### س١١ · جمع عثمان · ٣٠٠ نقطة
+فقد زيدٌ آيةً من سورة الأحزاب حين نسخوا المصحف، فعند مَن وجدوها؟
+- أ) أبي بن كعب
+- ب) معاذ بن جبل
+- ج) خزيمة بن ثابت الأنصاريّ
+
+**الجواب:** ج) خزيمة بن ثابت الأنصاريّ — الإتقان، ج١ ص٢٠٩.
+
+> قال زيد: فقدت آيَةً مِنَ الْأَحْزَابِ حِينَ نَسَخْنَا الْمُصْحَفَ قَدْ كُنْتُ أَسْمَعُ رَسُولَ اللَّهِ ﷺ يَقْرَأُ بِهَا فَالْتَمَسْنَاهَا فَوَجَدْنَاهَا مَعَ خُزَيْمَةَ بْنِ ثَابِتٍ الْأَنْصَارِيِّ
+> — رقم الكتاب 11728 · رقم الصفحة في الشاملة 202
+
+### س١٢ · ما نزل على لسان بعض الصحابة · ٣٠٠ نقطة
+قال يهوديٌّ لعمر: إنّ جبريل عدوٌّ لنا، فردّ عمر بكلامٍ نزل القرآنُ به على لسانه. ما هو؟
+- أ) ﴿قُلْ مَنْ كَانَ عَدُوًّا لِجِبْرِيلَ فَإِنَّهُ نَزَّلَهُ عَلَى قَلْبِكَ﴾
+- ب) ﴿مَنْ كَانَ عَدُوًّا لِلَّهِ وَمَلَائِكَتِهِ وَرُسُلِهِ وَجِبْرِيلَ وَمِيكَالَ فَإِنَّ اللَّهَ عَدُوٌّ لِلْكَافِرِينَ﴾
+- ج) ﴿نَزَلَ بِهِ الرُّوحُ الْأَمِينُ﴾
+
+**الجواب:** ب) — الإتقان، ج١ ص١٢٨.
+
+> فَقَالَ عُمَرُ: ﴿مَنْ كَانَ عَدُوّاً لِلَّهِ وَمَلائِكَتِهِ وَرُسُلِهِ وَجِبْرِيلَ وَمِيكَالَ فَإِنَّ اللَّهَ عَدُوٌّ لِلْكَافِرِينَ﴾ قال فَنَزَلَتْ عَلَى لِسَانِ عُمَرَ
+> — رقم الكتاب 11728 · رقم الصفحة في الشاملة 121
+
+### س١٣ · أدوات الكتابة · ٣٠٠ نقطة
+من روايات جمع زيدٍ أنّه جمع القرآن من «الأقتاب»، فما الأقتاب؟
+- أ) الخشب الذي يوضع على ظهر البعير ليُركب عليه
+- ب) عظام أكتاف الإبل والغنم
+- ج) قطع الجلد المدبوغ
+
+**الجواب:** أ) — الإتقان، ج١ ص٢٠٧.
+
+> والأقتاب: جمع قتب هو الْخَشَبُ الَّذِي يُوضَعُ عَلَى ظَهْرِ الْبَعِيرِ لِيَرْكَبَ عَلَيْهِ
+> — رقم الكتاب 11728 · رقم الصفحة في الشاملة 200
+
+### س١٤ · ترتيب المصحف · ٣٠٠ نقطة
+نقل الزركشيّ عن ابن فارس أنّ جمع القرآن على ضربين. فجمعُ الآيات في السور: مَن تولّاه؟
+- أ) أبو بكر الصدّيق
+- ب) عثمان بن عفّان
+- ج) النبيّ ﷺ، فهو توقيفيّ
+
+**الجواب:** ج) — البرهان، ج١ ص٢٣٧.
+
+> وَأَمَّا الْجَمْعُ الْآخَرُ وَهُوَ جَمْعُ الْآيَاتِ فِي السُّوَرِ فَهُوَ تَوْقِيفِيٌّ تَوَلَّاهُ النَّبِيُّ ﷺ
+> — رقم الكتاب 11436 · رقم الصفحة في الشاملة 254
+
+### س١٥ · جمع القرآن · ٣٠٠ نقطة
+لماذا تُرك جمعُ القرآن في مصحفٍ واحدٍ في زمن النبيّ ﷺ، كما ذكر الزركشيّ؟
+- أ) لقلّة الكَتَبة
+- ب) لأنّ النسخ كان يرد على بعضه
+- ج) لقلّة الورق
+
+**الجواب:** ب) — البرهان، ج١ ص٢٣٥.
+
+> وَإِنَّمَا تَرَكَ جَمْعَهُ فِي مُصْحَفٍ وَاحِدٍ لِأَنَّ النَّسْخَ كَانَ يَرِدُ عَلَى بَعْضٍ
+> — رقم الكتاب 11436 · رقم الصفحة في الشاملة 252
+
+---
+
+## مفتاح الأجوبة
+
+| السؤال | ١ | ٢ | ٣ | ٤ | ٥ | ٦ | ٧ | ٨ | ٩ | ١٠ | ١١ | ١٢ | ١٣ | ١٤ | ١٥ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| الجواب | ج | أ | ب | ج | أ | ب | ج | أ | ب | أ | ج | ب | أ | ج | ب |
+
+## كيف أُعدّت هذه الأسئلة
+
+- الخياراتُ الخاطئة من صنع الإعداد، لا من الكتب؛ والكتابُ شاهدٌ للخيار الصحيح وحده.
+- كلُّ نصٍّ أعلاه قوبل بصفحته في الشاملة حرفًا بحرف (بوّابة الإيداع)، ومن المتن وحده لا من الحواشي.
+- «بلا خلاف» هنا معناه: مسائلُ ذكرها الكتابُ قولًا واحدًا دون أن يحكي فيها قولًا آخر. ولم يُفحص كلُّ كتب الفنّ لإثبات عدم الخلاف.
+- قُرئت صفحاتُ باب جمع القرآن في الكتابين (رقم الصفحة في الشاملة ١٩٦–٢٠٣ من الإتقان، و٢٥٠–٢٥٦ من البرهان)، وبابُ ما نزل على لسان بعض الصحابة من الإتقان. ولم يُقرأ غيرُها.
+- اجتُنبت مسائلُ حكى فيها الكتابُ أكثرَ من قول، كأوّل من جمع القرآن (أبو بكر أو عليّ أو سالم)، وعددِ كتبة المصاحف في زمن عثمان، وسنةِ جمع عثمان، وعددِ موافقات عمر.
+- واجتُنب كذلك صاحبُ آخر سورة التوبة، لأنّ الكتابين سمّياه في موضعٍ «أبا خزيمة» وفي موضعٍ آخر «خزيمة بن ثابت».
+- واجتُنبت مقدّمةُ المحقّق في البرهان، فهي ليست من كلام الزركشيّ.
+
+</script>
+<script type="text/markdown" data-domain="التفسير وغريب القرآن">
+# مسابقة عائليّة — جولة: التفسير وغريب القرآن (جزء عمّ)
+
+خمسة عشر سؤالًا: خمسةٌ سهلة (١٠٠ نقطة)، وخمسةٌ متوسّطة (٢٠٠)، وخمسةٌ صعبة (٣٠٠).
+لكلّ سؤالٍ ثلاثةُ خيارات، واحدٌ منها صحيح، وتحته نصُّ الكتاب الذي أُخذ منه الجواب بعزوه.
+
+## الكتب المستعملة
+
+| الكتاب | المؤلّف | المحقّق | رقم الكتاب في الشاملة |
+|---|---|---|---|
+| تيسير الكريم الرحمن في تفسير كلام المنان (تفسير السعديّ) | السعديّ (ت ١٣٧٦هـ) | عبد الرحمن بن معلا اللويحق | ٤٢ |
+| غريب القرآن | ابن قتيبة (ت ٢٧٦هـ) | أحمد صقر | ٣٢٥٩ |
+
+الكتابان كلٌّ منهما في مجلّدٍ واحد في الشاملة، فلا رقمَ جزءٍ لهما. و«ص» هي الصفحة المطبوعة، وترقيمُهما في الشاملة موافقٌ للمطبوع.
+وطوبق اسمُ كلّ مؤلّفٍ ومحقّقٍ على قائمة المحظورين في «بحث الوالدة»، فلم يرد أحدٌ منهم فيها.
+
+---
+
+## المستوى الأوّل: سهل (١٠٠ نقطة)
+
+### س١ · سورة الغاشية · ١٠٠ نقطة
+ما معنى ﴿وَنَمَارِقُ مَصْفُوفَةٌ﴾: ما «النمارق»؟
+- أ) الستور
+- ب) الوسائد
+- ج) الأكواب
+
+**الجواب:** ب) الوسائد — غريب القرآن، ص٥٢٥.
+
+> ١٥- و (النَّمَارِقُ) الوسائد، واحدتها
+> — رقم الكتاب 3259 · رقم الصفحة في الشاملة 519
+
+### س٢ · سورة المسد · ١٠٠ نقطة
+ما قرابةُ أبي لهبٍ من النبيّ ﷺ؟
+- أ) ابن عمّه
+- ب) خاله
+- ج) عمّه
+
+**الجواب:** ج) عمّه — تفسير السعديّ، ص٩٣٦.
+
+> أبو لهب هو عم النبي ﷺ، وكان شديد العداوة
+> — رقم الكتاب 42 · رقم الصفحة في الشاملة 2136
+
+### س٣ · سورة الفجر · ١٠٠ نقطة
+ما معنى ﴿لِذِي حِجْرٍ﴾؟
+- أ) لذي عقل
+- ب) لذي مال
+- ج) لذي قوّة
+
+**الجواب:** أ) لذي عقل — غريب القرآن، ص٥٢٦.
+
+> ﴿لِذِي حِجْرٍ﴾ أي لذي عقْلٍ
+> — رقم الكتاب 3259 · رقم الصفحة في الشاملة 520
+
+### س٤ · سورة القارعة · ١٠٠ نقطة
+ما «القارعة»؟
+- أ) وادٍ في جهنّم
+- ب) من أسماء يوم القيامة
+- ج) الصاعقة
+
+**الجواب:** ب) من أسماء يوم القيامة — تفسير السعديّ، ص٩٣٣.
+
+> ﴿الْقَارِعَةُ﴾ من أسماء يوم القيامة، سميت بذلك، لأنها تقرع الناس وتزعجهم بأهوالها
+> — رقم الكتاب 42 · رقم الصفحة في الشاملة 2123
+
+### س٥ · سورة العصر · ١٠٠ نقطة
+استثنى اللهُ من الخسار في سورة العصر مَن اتّصف بكم صفة؟
+- أ) صفتين
+- ب) ثلاث صفات
+- ج) أربع صفات
+
+**الجواب:** ج) أربع صفات — تفسير السعديّ، ص٩٣٤.
+
+> ولهذا عمم الله الخسار لكل إنسان، إلا من اتصف بأربع صفات
+> — رقم الكتاب 42 · رقم الصفحة في الشاملة 2126
+
+---
+
+## المستوى الثاني: متوسّط (٢٠٠ نقطة)
+
+### س٦ · سورة الضحى · ٢٠٠ نقطة
+ما معنى ﴿مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَى﴾: ما معنى «قلى»؟
+- أ) أبغض
+- ب) نسي
+- ج) تأخّر
+
+**الجواب:** أ) أبغض — غريب القرآن، ص٥٣١.
+
+> ﴿وَمَا قَلَى﴾ ما أبْغَضك
+> — رقم الكتاب 3259 · رقم الصفحة في الشاملة 527
+
+### س٧ · سورة البلد · ٢٠٠ نقطة
+ما معنى ﴿فِي يَوْمٍ ذِي مَسْغَبَةٍ﴾؟
+- أ) ذي سفر
+- ب) ذي مطر
+- ج) ذي مجاعة
+
+**الجواب:** ج) ذي مجاعة — غريب القرآن، ص٥٢٨.
+
+> ﴿ذِي مَسْغَبَةٍ﴾ أي ذي مجاعة
+> — رقم الكتاب 3259 · رقم الصفحة في الشاملة 522
+
+### س٨ · سورة القدر · ٢٠٠ نقطة
+متى تبدأ ليلة القدر ومتى تنتهي؟
+- أ) من صلاة العشاء إلى منتصف الليل
+- ب) من غروب الشمس إلى طلوع الفجر
+- ج) من طلوع الفجر إلى طلوع الفجر التالي
+
+**الجواب:** ب) — تفسير السعديّ، ص٩٣١.
+
+> ﴿حَتَّى مَطْلَعِ الْفَجْرِ﴾ أي: مبتداها من غروب الشمس ومنتهاها طلوع الفجر
+> — رقم الكتاب 42 · رقم الصفحة في الشاملة 2117
+
+### س٩ · سورة الهمزة · ٢٠٠ نقطة
+ما معنى أنّ نار الله ﴿تَطَّلِعُ عَلَى الْأَفْئِدَةِ﴾؟
+- أ) تنفذ من الأجسام إلى القلوب
+- ب) تُرى من بعيد
+- ج) تشتعل في الليل
+
+**الجواب:** أ) — تفسير السعديّ، ص٩٣٤.
+
+> ﴿تَطَّلِعُ عَلَى الأفْئِدَةِ﴾ أي: تنفذ من الأجسام إلى القلوب
+> — رقم الكتاب 42 · رقم الصفحة في الشاملة 2127
+
+### س١٠ · سورة الفيل · ٢٠٠ نقطة
+ما معنى ﴿طَيْرًا أَبَابِيلَ﴾؟
+- أ) سود اللون
+- ب) جماعات متفرّقة
+- ج) كبيرة الحجم
+
+**الجواب:** ب) جماعات متفرّقة — غريب القرآن، ص٥٣٩.
+
+> ﴿أَبَابِيلَ﴾ جماعاتٍ متفرِّقةً
+> — رقم الكتاب 3259 · رقم الصفحة في الشاملة 541
+
+---
+
+## المستوى الثالث: صعب (٣٠٠ نقطة)
+
+### س١١ · سورة العلق · ٣٠٠ نقطة
+ما معنى ﴿لَنَسْفَعًا بِالنَّاصِيَةِ﴾؟
+- أ) لنضربنّ بها
+- ب) لنحرقنّ بها
+- ج) لنأخذنّ بها
+
+**الجواب:** ج) لنأخذنّ بها — غريب القرآن، ص٥٣٤.
+
+> ﴿لَنَسْفَعًا بِالنَّاصِيَةِ﴾ أي لَنَأْخُذَنَّ بها
+> — رقم الكتاب 3259 · رقم الصفحة في الشاملة 531
+
+### س١٢ · سورة الفيل · ٣٠٠ نقطة
+ما الذي وقع في السنة التي أُهلك فيها أصحابُ الفيل؟
+- أ) وُلد فيها رسول الله ﷺ
+- ب) هاجر فيها رسول الله ﷺ
+- ج) بُعث فيها رسول الله ﷺ
+
+**الجواب:** أ) وُلد فيها رسول الله ﷺ — تفسير السعديّ، ص٩٣٥ (والصفحة في الشاملة تبدأ في ص٩٣٤).
+
+> وكانت تلك السنة التي ولد فيها رسول الله ﷺ، فصارت من جملة إرهاصات دعوته
+> — رقم الكتاب 42 · رقم الصفحة في الشاملة 2128
+
+### س١٣ · سورة النصر · ٣٠٠ نقطة
+ذكر السعديّ أنّ في سورة النصر إشارتين. فما الإشارة الثانية؟
+- أ) فتح بلاد فارس
+- ب) قرب أجل رسول الله ﷺ
+- ج) نزول عيسى ﵇
+
+**الجواب:** ب) — تفسير السعديّ، ص٩٣٦.
+
+> وأما الإشارة الثانية، فهي الإشارة إلى أن أجل رسول الله ﷺ قد قرب ودنا
+> — رقم الكتاب 42 · رقم الصفحة في الشاملة 2135
+
+### س١٤ · سورة الإخلاص · ٣٠٠ نقطة
+على أيّ نوعٍ من التوحيد اشتملت سورة الإخلاص، كما ذكر السعديّ؟
+- أ) توحيد الربوبيّة وحده
+- ب) أحكام الصلاة
+- ج) توحيد الأسماء والصفات
+
+**الجواب:** ج) — تفسير السعديّ، ص٩٣٧.
+
+> فهذه السورة مشتملة على توحيد الأسماء والصفات
+> — رقم الكتاب 42 · رقم الصفحة في الشاملة 2138
+
+### س١٥ · سورة الزلزلة · ٣٠٠ نقطة
+ما معنى ﴿مِثْقَالَ ذَرَّةٍ﴾؟
+- أ) وزن نملةٍ صغيرة
+- ب) وزن حبّة شعير
+- ج) وزن قطرة ماء
+
+**الجواب:** أ) وزن نملةٍ صغيرة — غريب القرآن، ص٥٣٥.
+
+> ﴿مِثْقَالَ ذَرَّةٍ﴾ وزْنَ نملة صغيرة
+> — رقم الكتاب 3259 · رقم الصفحة في الشاملة 534
+
+---
+
+## مفتاح الأجوبة
+
+| السؤال | ١ | ٢ | ٣ | ٤ | ٥ | ٦ | ٧ | ٨ | ٩ | ١٠ | ١١ | ١٢ | ١٣ | ١٤ | ١٥ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| الجواب | ب | ج | أ | ب | ج | أ | ج | ب | أ | ب | ج | أ | ب | ج | أ |
+
+## كيف أُعدّت هذه الأسئلة
+
+- الخياراتُ الخاطئة من صنع الإعداد، لا من الكتب؛ والكتابُ شاهدٌ للخيار الصحيح وحده.
+- كلُّ نصٍّ أعلاه قوبل بصفحته في الشاملة حرفًا بحرف (بوّابة الإيداع)، ومن المتن وحده لا من الحواشي، ولم يُنقل ما بين المعقوفين [ ] لأنّه زيادةُ المحقّق.
+- قُرئ من غريب القرآن من سورة الأعلى إلى سورة الناس، ومن تفسير السعديّ من سورة القدر إلى سورة الفلق. ولم يُقرأ غيرُ ذلك.
+- اجتُنب كلُّ لفظٍ حكى فيه أحدُ الكتابين أكثرَ من قول («ويقال» أو «وقيل» أو «ويحتمل»)، كالصمد، والغاسق، والماعون، والنقع، والعاديات، و﴿فَأُمُّهُ هَاوِيَةٌ﴾.
+- واجتُنب أيضًا ما فسّره الكتابان تفسيرين مختلفين، كالكوثر، والأبتر، والكنود، والهمزة واللمزة، وأثقال الأرض.
+
+</script>
+<script type="text/markdown" data-domain="السيرة النبوية">
+# مسابقة عائليّة — جولة: السيرة النبويّة
+
+خمسة عشر سؤالًا: خمسةٌ سهلة (١٠٠ نقطة)، وخمسةٌ متوسّطة (٢٠٠)، وخمسةٌ صعبة (٣٠٠).
+لكلّ سؤالٍ ثلاثةُ خيارات، واحدٌ منها صحيح، وتحته نصُّ الكتاب الذي أُخذ منه الجواب بعزوه.
+
+## الكتاب المستعمل
+
+| الكتاب | المؤلّف | المحقّق | رقم الكتاب في الشاملة |
+|---|---|---|---|
+| الرحيق المختوم (ط دار الفكر، طبعة خاصّة بدار ومكتبة الهلال) | صفيّ الرحمن المباركفوريّ (ت ١٤٢٧هـ) | لا محقّق مذكور في بياناته | ٩٨٢٠ |
+
+الكتاب في مجلّدٍ واحد في الشاملة، فلا رقمَ جزءٍ له. و«ص» هي الصفحة المطبوعة، وترقيمُه في الشاملة موافقٌ للمطبوع.
+وطوبق اسمُ المؤلّف على قائمة «بحث الوالدة/الكتب-والمؤلفون-المحظورون.md»، فلم يرد فيها؛ ولا محقّقَ للكتاب في بياناته.
+
+---
+
+## المستوى الأوّل: سهل (١٠٠ نقطة)
+
+### س١ · الهجرة · ١٠٠ نقطة
+مَن التي سُمّيت «ذات النطاقين»؟
+- أ) أسماء بنت أبي بكر
+- ب) عائشة بنت أبي بكر
+- ج) أمّ أيمن
+
+**الجواب:** أ) أسماء بنت أبي بكر — الرحيق المختوم، ص١٥١.
+
+> وأتتهما أسماء بنت أبي بكر ﵄ بسفرتهما، ونسيت أن تجعل لها عصاما، فلما ارتحلا ذهبت لتعلق السفرة فإذا ليس لها عصام، فشقت نطاقها باثنين، فعلقت السفرة بواحد، وانتطقت بالآخر، فسميت ذات النطاقين
+> — رقم الكتاب 9820 · رقم الصفحة في الشاملة 149
+
+### س٢ · النشأة · ١٠٠ نقطة
+أين ماتت آمنةُ أمُّ النبيّ ﷺ وهي راجعةٌ من يثرب؟
+- أ) بمكّة
+- ب) بالأبواء
+- ج) بالطائف
+
+**الجواب:** ب) بالأبواء — الرحيق المختوم، ص٤٨.
+
+> ويلح عليها في أوائل الطريق، فماتت بالأبواء بين مكة والمدينة
+> — رقم الكتاب 9820 · رقم الصفحة في الشاملة 46
+
+### س٣ · العقبة · ١٠٠ نقطة
+مَن أوّلُ سفيرٍ بعثه النبيّ ﷺ إلى يثرب يعلّم المسلمين؟
+- أ) أسعد بن زرارة
+- ب) عبادة بن الصامت
+- ج) مصعب بن عمير
+
+**الجواب:** ج) مصعب بن عمير — الرحيق المختوم، ص١٣٠.
+
+> واختار لهذه السفارة شابا من شباب الإسلام من السابقين الأولين، وهو مصعب بن عمير العبدري
+> — رقم الكتاب 9820 · رقم الصفحة في الشاملة 128
+
+### س٤ · الهجرة · ١٠٠ نقطة
+كم ليلةً مكث النبيّ ﷺ وأبو بكر في غار ثور؟
+- أ) ليلةً واحدة
+- ب) ثلاث ليال
+- ج) عشر ليال
+
+**الجواب:** ب) ثلاث ليال — الرحيق المختوم، ص١٤٩.
+
+> وكمنا في الغار ثلاث ليال، ليلة الجمعة وليلة السبت وليلة الأحد
+> — رقم الكتاب 9820 · رقم الصفحة في الشاملة 147
+
+### س٥ · الهجرة · ١٠٠ نقطة
+مَن الدليلُ الذي استأجره النبيّ ﷺ وأبو بكر في الهجرة؟
+- أ) عبد الله بن أريقط الليثيّ
+- ب) سراقة بن مالك
+- ج) عبد الله بن أبي بكر
+
+**الجواب:** أ) عبد الله بن أريقط الليثيّ — الرحيق المختوم، ص١٥٠.
+
+> وكانا قد استأجر عبد الله بن أريقط الليثي، وكان هاديا خريتا
+> — رقم الكتاب 9820 · رقم الصفحة في الشاملة 148
+
+---
+
+## المستوى الثاني: متوسّط (٢٠٠ نقطة)
+
+### س٦ · بدر · ٢٠٠ نقطة
+كم استُشهد من المسلمين في غزوة بدر؟
+- أ) سبعون رجلًا
+- ب) أربعون رجلًا
+- ج) أربعة عشر رجلًا
+
+**الجواب:** ج) أربعة عشر رجلًا — الرحيق المختوم، ص٢٠٣.
+
+> وقد استشهد من المسلمين في هذه المعركة أربعة عشر رجلا، ستة من المهاجرين وثمانية من الأنصار
+> — رقم الكتاب 9820 · رقم الصفحة في الشاملة 199
+
+### س٧ · بناء الكعبة · ٢٠٠ نقطة
+لمّا جدّدت قريشٌ بناءَ الكعبة، ما اسمُ البنّاء الروميّ الذي تولّى البناء؟
+- أ) جرجيس
+- ب) ميسرة
+- ج) باقوم
+
+**الجواب:** ج) باقوم — الرحيق المختوم، ص٥٢.
+
+> وتولى البناء بناء رومي اسمه باقوم
+> — رقم الكتاب 9820 · رقم الصفحة في الشاملة 50
+
+### س٨ · قبل البعثة · ٢٠٠ نقطة
+في دار مَن اجتمعت القبائلُ فعقدت «حلف الفضول»؟
+- أ) عبد الله بن جدعان التيميّ
+- ب) أبي طالب
+- ج) الأرقم بن أبي الأرقم
+
+**الجواب:** أ) عبد الله بن جدعان التيميّ — الرحيق المختوم، ص٥٠.
+
+> فاجتمعوا في دار عبد الله بن جدعان التيمي لسنه وشرفه
+> — رقم الكتاب 9820 · رقم الصفحة في الشاملة 48
+
+### س٩ · الهجرة · ٢٠٠ نقطة
+ما المكافأةُ التي جعلتها قريشٌ لمن يعيد كلَّ واحدٍ من النبيّ ﷺ وأبي بكر؟
+- أ) عشر نوق
+- ب) مائة ناقة
+- ج) ألف دينار
+
+**الجواب:** ب) مائة ناقة — الرحيق المختوم، ص١٥٠.
+
+> قدرها مائة ناقة بدل كل واحد منهما لمن يعيدهما إلى قريش حيين أو ميتين
+> — رقم الكتاب 9820 · رقم الصفحة في الشاملة 148
+
+### س١٠ · العقبة · ٢٠٠ نقطة
+على مَن نزل مصعبُ بن عمير لمّا قدم يثرب؟
+- أ) سعد بن معاذ
+- ب) أسيد بن حضير
+- ج) أسعد بن زرارة
+
+**الجواب:** ج) أسعد بن زرارة — الرحيق المختوم، ص١٣٠.
+
+> نزل مصعب بن عمير على أسعد بن زرارة، وأخذا يبثان الإسلام في أهل يثرب
+> — رقم الكتاب 9820 · رقم الصفحة في الشاملة 128
+
+---
+
+## المستوى الثالث: صعب (٣٠٠ نقطة)
+
+### س١١ · بدر · ٣٠٠ نقطة
+لم يكن مع المسلمين يومَ بدرٍ إلّا فرسان، فلمن كانا؟
+- أ) لحمزة وعليّ
+- ب) للزبير بن العوّام والمقداد بن الأسود
+- ج) لأبي بكر وعمر
+
+**الجواب:** ب) للزبير بن العوّام والمقداد بن الأسود — الرحيق المختوم، ص١٨٤.
+
+> فلم يكن معهم إلا فرسان، فرس للزبير بن العوام، وفرس للمقداد بن الأسود الكندي
+> — رقم الكتاب 9820 · رقم الصفحة في الشاملة 181
+
+### س١٢ · بدر · ٣٠٠ نقطة
+انقطع سيفُ عكّاشة بن محصن يوم بدر فأعطاه النبيّ ﷺ جِذْلًا من حطبٍ فعاد سيفًا، فما اسمُ ذلك السيف؟
+- أ) العَون
+- ب) ذو الفقار
+- ج) البتّار
+
+**الجواب:** أ) العَون — الرحيق المختوم، ص٢٠٣.
+
+> وكان ذلك السيف يسمى العون، ثم لم يزل عنده يشهد به المشاهد
+> — رقم الكتاب 9820 · رقم الصفحة في الشاملة 199
+
+### س١٣ · النشأة · ٣٠٠ نقطة
+كم كان عمرُ النبيّ ﷺ حين توفّي جدُّه عبد المطّلب؟
+- أ) ستّ سنين
+- ب) اثنتا عشرة سنة
+- ج) ثماني سنوات وشهران وعشرة أيّام
+
+**الجواب:** ج) — الرحيق المختوم، ص٤٨.
+
+> ولثماني سنوات وشهرين وعشرة أيام من عمره ﷺ توفي جده عبد المطلب بمكة
+> — رقم الكتاب 9820 · رقم الصفحة في الشاملة 46
+
+### س١٤ · بناء الكعبة · ٣٠٠ نقطة
+كانت قريشٌ تهاب هدمَ الكعبة، فمَن الذي ابتدأ هدمها فتبعه الناس؟
+- أ) الوليد بن المغيرة المخزوميّ
+- ب) أبو أميّة بن المغيرة
+- ج) عبد المطّلب
+
+**الجواب:** أ) الوليد بن المغيرة المخزوميّ — الرحيق المختوم، ص٥٢.
+
+> فابتدأ بها الوليد بن المغيرة المخزومي، وتبعه الناس لما رأوا أنه لم يصبه شيء
+> — رقم الكتاب 9820 · رقم الصفحة في الشاملة 50
+
+### س١٥ · الرضاع · ٣٠٠ نقطة
+مَن أوّلُ مَن أرضعت النبيّ ﷺ بعد أمّه؟
+- أ) حليمة السعديّة
+- ب) ثويبة مولاة أبي لهب
+- ج) أمّ أيمن
+
+**الجواب:** ب) ثويبة مولاة أبي لهب — الرحيق المختوم، ص٤٥.
+
+> ثويبة مولاة أبي لهب بلبن ابن لها يقال له مسروح
+> — رقم الكتاب 9820 · رقم الصفحة في الشاملة 43
+
+---
+
+## مفتاح الأجوبة
+
+| السؤال | ١ | ٢ | ٣ | ٤ | ٥ | ٦ | ٧ | ٨ | ٩ | ١٠ | ١١ | ١٢ | ١٣ | ١٤ | ١٥ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| الجواب | أ | ب | ج | ب | أ | ج | ج | أ | ب | ج | ب | أ | ج | أ | ب |
+
+## كيف أُعدّت هذه الأسئلة
+
+- الخياراتُ الخاطئة من صنع الإعداد، لا من الكتاب؛ والكتابُ شاهدٌ للخيار الصحيح وحده.
+- كلُّ نصٍّ أعلاه قوبل بصفحته في الشاملة حرفًا بحرف (بوّابة الإيداع)، ومن المتن وحده لا من الحواشي.
+- قُرئت من الرحيق المختوم مواضعُ مختارة: المولدُ والنشأة وما قبل البعثة (رقم الصفحة في الشاملة ٤٣–٥١)، وبيعةُ العقبة الأولى وسفارةُ مصعب (١٢٧–١٢٨)، والهجرة (١٤٦–١٥٠)، وبناءُ المسجد والمؤاخاة (١٦٣–١٦٤)، وأوّلُ غزوة بدر وقتلاها (١٨١، ١٩٩). ونُظر في حواشي هذه الصفحات للتحقّق من عدم حكاية الخلاف.
+- اجتُنب كلُّ ما حكى فيه الكتابُ أكثرَ من قول: تاريخُ المولد، وسنُّ شقّ الصدر («الرابعة أو الخامسة»)، وعمرُه في رحلة بحيرا («قيل وشهرين وعشرة أيّام»)، وتاريخُ الإسراء والمعراج (ستّة أقوال)، وعددُ أهل بدر («٣١٣، ٣١٤، ٣١٧»)، وطولُ المسجد النبويّ («أو دونه»)، والمؤاخاةُ الثانية («وقد قيل»)، وسببُ حلف الفضول («ويقال»).
+- واجتُنب زواجُ خديجة ومهرُها وسنُّها، لأنّ الكتاب قال في حاشية الموضع إنّ بين المصادر فيه «اختلافًا يسيرًا» وأخذ بالراجح عنده.
+
+</script>
+<script type="text/markdown" data-domain="الصحابة">
+# مسابقة عائليّة — جولة: الصحابة
+
+خمسة عشر سؤالًا: خمسةٌ سهلة (١٠٠ نقطة)، وخمسةٌ متوسّطة (٢٠٠)، وخمسةٌ صعبة (٣٠٠).
+لكلّ سؤالٍ ثلاثةُ خيارات، واحدٌ منها صحيح، وتحته نصُّ الكتاب الذي أُخذ منه الجواب بعزوه.
+
+## الكتاب المستعمل
+
+| الكتاب | المؤلّف | المحقّق | رقم الكتاب في الشاملة |
+|---|---|---|---|
+| الاستيعاب في معرفة الأصحاب (ط نهضة مصر، ١٣٨٠هـ) | ابن عبد البرّ (ت ٤٦٣هـ) | علي محمد البجاويّ | ١٢٢٨٨ |
+
+الكتاب في أربعة مجلّدات في الشاملة، وترقيمُ صفحاتها متسلسلٌ من مجلّدٍ إلى مجلّد؛ فكُتب في سطر الجواب «جX صY»، و«ص» هي الصفحة المطبوعة، وترقيمُه في الشاملة موافقٌ للمطبوع.
+وطوبق اسمُ المؤلّف والمحقّق على قائمة «بحث الوالدة/الكتب-والمؤلفون-المحظورون.md»، فلم يرد أحدٌ منهما في تلك القائمة.
+
+---
+
+## المستوى الأوّل: سهل (١٠٠ نقطة)
+
+### س١ · بلال بن رباح · ١٠٠ نقطة
+كان المشركون يطوفون ببلالٍ في شعاب مكّة يعذّبونه، فماذا كان يقول؟
+- أ) حسبي الله
+- ب) أحدٌ أحد
+- ج) يا محمّد
+
+**الجواب:** ب) أحدٌ أحد — الاستيعاب، ج١ ص١٧٩.
+
+> فأعطوه الولدان فجعلوا يطوفون به في شعاب مكة، وهو يقول: أحد أحد
+> — رقم الكتاب 12288 · رقم الصفحة في الشاملة 181
+
+### س٢ · حنظلة الغسيل · ١٠٠ نقطة
+مَن الصحابيّ المعروف بـ«غسيل الملائكة»؟
+- أ) حمزة بن عبد المطّلب
+- ب) مصعب بن عمير
+- ج) حنظلة بن أبي عامر
+
+**الجواب:** ج) حنظلة بن أبي عامر — الاستيعاب، ج١ ص٣٨١.
+
+> وأما حنظلة ابنه فهو المعروف بغسيل الملائكة، قتل يوم أحد شهيدا
+> — رقم الكتاب 12288 · رقم الصفحة في الشاملة 383
+
+### س٣ · أسامة بن زيد · ١٠٠ نقطة
+مَن أمُّ أسامة بن زيد؟
+- أ) أمّ أيمن (بركة)
+- ب) سميّة
+- ج) أمّ سُليم
+
+**الجواب:** أ) أمّ أيمن — الاستيعاب، ج١ ص٧٥.
+
+> وأم أسامة أم أيمن واسمها بركة مولاة رسول الله ﵌ وحاضنته
+> — رقم الكتاب 12288 · رقم الصفحة في الشاملة 77
+
+### س٤ · خالد بن الوليد · ١٠٠ نقطة
+بعث النبيّ ﷺ خالدَ بن الوليد إلى صنمٍ عظيمٍ لقريش فهدمه، فما هو؟
+- أ) اللات
+- ب) مناة
+- ج) العُزّى
+
+**الجواب:** ج) العُزّى — الاستيعاب، ج٢ ص٤٢٨.
+
+> وبعثه رسول الله ﷺ إلى العزى وكان بيتا عظيما لقريش وكنانة ومضر تبجله فهدمها
+> — رقم الكتاب 12288 · رقم الصفحة في الشاملة 428
+
+### س٥ · حذيفة بن اليمان · ١٠٠ نقطة
+مَن الصحابيّ المعروف بـ«صاحب سرّ رسول الله ﷺ»؟
+- أ) حذيفة بن اليمان
+- ب) أبو هريرة
+- ج) أنس بن مالك
+
+**الجواب:** أ) حذيفة بن اليمان — الاستيعاب، ج١ ص٣٣٥.
+
+> وهو معروف في الصحابة بصاحب سر رسول الله ﷺ
+> — رقم الكتاب 12288 · رقم الصفحة في الشاملة 337
+
+---
+
+## المستوى الثاني: متوسّط (٢٠٠ نقطة)
+
+### س٦ · بلال بن رباح · ٢٠٠ نقطة
+ما اسمُ أمّ بلال بن رباح؟
+- أ) سميّة
+- ب) حمامة
+- ج) بركة
+
+**الجواب:** ب) حمامة — الاستيعاب، ج١ ص١٧٩.
+
+> واسم أبيه رباح، واسم أمه حمامة، وكان صادق الإسلام طاهر القلب
+> — رقم الكتاب 12288 · رقم الصفحة في الشاملة 181
+
+### س٧ · سعد بن معاذ · ٢٠٠ نقطة
+على يدِ مَن أسلم سعدُ بن معاذ بالمدينة؟
+- أ) مصعب بن عمير
+- ب) عمر بن الخطّاب
+- ج) أبي بكر الصدّيق
+
+**الجواب:** أ) مصعب بن عمير — الاستيعاب، ج٢ ص٦٠٢.
+
+> أسلم بالمدينة بين العقبة الأولى والثانية، على يدي مصعب بن عمير
+> — رقم الكتاب 12288 · رقم الصفحة في الشاملة 602
+
+### س٨ · زيد بن حارثة · ٢٠٠ نقطة
+مَن الذي اشترى زيدَ بن حارثة لخديجة بنت خويلد؟
+- أ) أبو طالب
+- ب) العبّاس بن عبد المطّلب
+- ج) حكيم بن حزام
+
+**الجواب:** ج) حكيم بن حزام — الاستيعاب، ج٢ ص٥٤٣.
+
+> اشتراه حكيم لخديجة بنت خويلد، فوهبته خديجة لرسول الله ﷺ
+> — رقم الكتاب 12288 · رقم الصفحة في الشاملة 543
+
+### س٩ · زيد بن حارثة · ٢٠٠ نقطة
+بماذا كان الصحابةُ يدعون زيدَ بن حارثة حتى نزلت ﴿ادعوهم لآبائهم﴾؟
+- أ) زيد بن خديجة
+- ب) زيد بن محمّد
+- ج) زيد بن عبد المطّلب
+
+**الجواب:** ب) زيد بن محمّد — الاستيعاب، ج٢ ص٥٤٣.
+
+> ما كنا ندعو زيد بن حارثة إلا زيد بن محمد
+> — رقم الكتاب 12288 · رقم الصفحة في الشاملة 543
+
+### س١٠ · أسامة بن زيد · ٢٠٠ نقطة
+مَن الصحابيّ الذي يقال له «الحِبّ بن الحِبّ»؟
+- أ) أسامة بن زيد
+- ب) عبد الله بن عمر
+- ج) أنس بن مالك
+
+**الجواب:** أ) أسامة بن زيد — الاستيعاب، ج١ ص٧٥.
+
+> يقال له الحب بن الحب
+> — رقم الكتاب 12288 · رقم الصفحة في الشاملة 77
+
+---
+
+## المستوى الثالث: صعب (٣٠٠ نقطة)
+
+### س١١ · حذيفة بن اليمان · ٣٠٠ نقطة
+مَن الذي بعثه النبيّ ﷺ يومَ الخندق ينظر إلى قريش؟
+- أ) الزبير بن العوّام
+- ب) سلمان الفارسيّ
+- ج) حذيفة بن اليمان
+
+**الجواب:** ج) حذيفة بن اليمان — الاستيعاب، ج١ ص٣٣٤.
+
+> وهو الذي بعثه رسول الله ﷺ يوم الخندق ينظر إلى قريش
+> — رقم الكتاب 12288 · رقم الصفحة في الشاملة 336
+
+### س١٢ · أسامة بن زيد · ٣٠٠ نقطة
+لمّا فرض عمرُ بن الخطّاب العطاءَ للناس، كم فرض لأسامة بن زيد؟
+- أ) ألفين
+- ب) خمسة آلاف
+- ج) عشرة آلاف
+
+**الجواب:** ب) خمسة آلاف (وفرض لابن عمر ألفين) — الاستيعاب، ج١ ص٧٦.
+
+> فرض لاسامة بن زيد خمسة آلاف، ولابن عمر ألفين
+> — رقم الكتاب 12288 · رقم الصفحة في الشاملة 78
+
+### س١٣ · خالد بن الوليد · ٣٠٠ نقطة
+كان خالدُ بن الوليد من أشراف قريش في الجاهليّة، فأيُّ أمرين كانا إليه؟
+- أ) القُبّة والأعِنّة
+- ب) السقاية والرفادة
+- ج) الحجابة واللواء
+
+**الجواب:** أ) القُبّة والأعِنّة — الاستيعاب، ج٢ ص٤٢٧.
+
+> وإليه كانت القبة والأعنة في الجاهلية
+> — رقم الكتاب 12288 · رقم الصفحة في الشاملة 427
+
+### س١٤ · أبو سعيد الخدريّ · ٣٠٠ نقطة
+ما أوّلُ مشهدٍ شهده أبو سعيد الخدريّ؟
+- أ) بدر
+- ب) أحد
+- ج) الخندق
+
+**الجواب:** ج) الخندق — الاستيعاب، ج٢ ص٦٠٢.
+
+> هو مشهور بكنيته، أول مشاهدة الخندق، وغزا مع رسول الله ﷺ اثنتي عشرة غزوة
+> — رقم الكتاب 12288 · رقم الصفحة في الشاملة 602
+
+### س١٥ · حذيفة بن اليمان · ٣٠٠ نقطة
+في وقعة نهاوند، لمّا قُتل النعمانُ بن مقرّن، مَن أخذ الراية؟
+- أ) عمرو بن العاص
+- ب) حذيفة بن اليمان
+- ج) خالد بن الوليد
+
+**الجواب:** ب) حذيفة بن اليمان — الاستيعاب، ج١ ص٣٣٥.
+
+> وشهد حذيفة نهاويد فلما، قتل النعمان بن مقرن أخذ الراية
+> — رقم الكتاب 12288 · رقم الصفحة في الشاملة 337
+
+---
+
+## مفتاح الأجوبة
+
+| السؤال | ١ | ٢ | ٣ | ٤ | ٥ | ٦ | ٧ | ٨ | ٩ | ١٠ | ١١ | ١٢ | ١٣ | ١٤ | ١٥ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| الجواب | ب | ج | أ | ج | أ | ب | أ | ج | ب | أ | ج | ب | أ | ج | ب |
+
+## كيف أُعدّت هذه الأسئلة
+
+- الخياراتُ الخاطئة من صنع الإعداد، لا من الكتاب؛ والكتابُ شاهدٌ للخيار الصحيح وحده.
+- كلُّ نصٍّ أعلاه قوبل بصفحته في الشاملة حرفًا بحرف (بوّابة الإيداع)، ومن المتن وحده لا من الحواشي، ولا ممّا زاده المحقّق بين معقوفين.
+- قُرئت تراجمُ مختارة كاملةً أو جُلُّها: أسامة بن زيد (رقم الصفحة في الشاملة ٧٧–٧٨)، وبلال بن رباح (١٨٠–١٨٣)، وحذيفة بن اليمان (٣٣٦–٣٣٧)، وحنظلة الغسيل (٣٨٢–٣٨٣)، وخالد بن الوليد (٤٢٧–٤٢٨)، وزيد بن حارثة (٥٤٢–٥٤٤)، وأبو سعيد الخدريّ وسعد بن معاذ (٦٠٢–٦٠٣).
+- الاستيعابُ يحكي الخلافَ كثيرًا، فقُرئت الترجمةُ حول كلّ واقعةٍ قبل استعمالها، ولم يُؤخذ إلّا ما ذُكر مرّةً واحدةً بلا قولٍ آخر في موضعه. واجتُنب ما حُكي فيه أكثرُ من قول، ومنه: كنيةُ بلال وثمنُه ومولدُه ووفاتُه وسنُّه، ومَن آخى النبيّ ﷺ بينه وبينه؛ وقاتلُ حنظلة الغسيل؛ وكنيةُ خالد وأمُّه ووقتُ إسلامه؛ وكنيةُ أسامة وسنُّه يومَ وفاة النبيّ ﷺ؛ ووفاةُ حذيفة؛ والفرقُ بين سنّ النبيّ ﷺ وسنّ زيد، والسوقُ التي بيع فيها زيد (حُكيت «حباشة» و«عكاظ»)؛ ونسبُ زيد.
+- واجتُنب ما في متنه علامةُ حاشيةٍ داخلَ موضع الجواب، كاسم رامي سعد بن معاذ.
+
+</script>
+<script type="text/markdown" data-domain="العقيدة">
+# مسابقة عائليّة — جولة: العقيدة
+
+خمسة عشر سؤالًا: خمسةٌ سهلة (١٠٠ نقطة)، وخمسةٌ متوسّطة (٢٠٠)، وخمسةٌ صعبة (٣٠٠).
+لكلّ سؤالٍ ثلاثةُ خيارات، واحدٌ منها صحيح، وتحته نصُّ الكتاب الذي أُخذ منه الجواب بعزوه.
+
+## الكتب المستعملة
+
+| الكتاب | المؤلّف | المحقّق | رقم الكتاب في الشاملة |
+|---|---|---|---|
+| العقيدة الواسطيّة (ط مكتبة المعارف) | ابن تيمية (ت ٧٢٨هـ) | لا محقّق مذكور في بياناته | ١٨٠٩٨ |
+| ثلاثة الأصول وأدلّتها (ط وزارة الشؤون الإسلاميّة) | محمد بن عبد الوهاب (ت ١٢٠٦هـ) | لا محقّق مذكور في بياناته | ٢٣٩ |
+
+الكتابان كلٌّ منهما في مجلّدٍ واحد في الشاملة، فلا رقمَ جزءٍ لهما. و«ص» هي الصفحة المطبوعة، وترقيمُهما في الشاملة موافقٌ للمطبوع.
+والكتاب الثاني في الشاملة يجمع ثلاث رسائل، فلم يُستعمل منه إلّا رسالة الأصول الثلاثة (ص٦–٢٥)، لا «شروط الصلاة» ولا «القواعد الأربع».
+وطوبق اسمُ كلّ مؤلّفٍ على قائمة المحظورين في «بحث الوالدة»، فلم يرد أحدٌ منهما فيها.
+
+---
+
+## المستوى الأوّل: سهل (١٠٠ نقطة)
+
+### س١ · مراتب الدين · ١٠٠ نقطة
+كم عددُ أركان الإسلام؟
+- أ) ثلاثة
+- ب) خمسة
+- ج) ستّة
+
+**الجواب:** ب) خمسة — ثلاثة الأصول، ص١٤.
+
+> فَأَرْكَانُ الإِسْلامِ (خَمْسَةٌ)
+> — رقم الكتاب 239 · رقم الصفحة في الشاملة 14
+
+### س٢ · مراتب الدين · ١٠٠ نقطة
+كم عددُ أركان الإيمان؟
+- أ) خمسة
+- ب) سبعة
+- ج) ستّة
+
+**الجواب:** ج) ستّة — ثلاثة الأصول، ص١٦.
+
+> وأركانه ستة: أَنْ تُؤْمِنَ بِاللهِ وَمَلائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الآخر وبالقدر خَيْرِهِ وَشَرِّهِ
+> — رقم الكتاب 239 · رقم الصفحة في الشاملة 16
+
+### س٣ · مراتب الدين · ١٠٠ نقطة
+كم ركنًا للإحسان؟
+- أ) ركنٌ واحد
+- ب) ركنان
+- ج) ثلاثة أركان
+
+**الجواب:** أ) ركنٌ واحد — ثلاثة الأصول، ص١٧.
+
+> المرتبة الثالثة: الإحسان ركن واحد: وهو أن تعبد الله كأنك تراه فإن لم تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ
+> — رقم الكتاب 239 · رقم الصفحة في الشاملة 17
+
+### س٤ · التوحيد · ١٠٠ نقطة
+ما أعظمُ ما أمر الله به؟
+- أ) الصلاة
+- ب) التوحيد
+- ج) برّ الوالدين
+
+**الجواب:** ب) التوحيد — ثلاثة الأصول، ص٨.
+
+> وَأَعْظَمُ مَا أَمَرَ اللهُ بِهِ التَّوْحيِدُ، وَهُوَ إِفْرَادُ اللهِ بِالْعِبَادَةِ
+> — رقم الكتاب 239 · رقم الصفحة في الشاملة 8
+
+### س٥ · الرسل · ١٠٠ نقطة
+مَن أوّلُ الرسل؟
+- أ) آدم
+- ب) إبراهيم
+- ج) نوح
+
+**الجواب:** ج) نوح — ثلاثة الأصول، ص٢٤.
+
+> وَأَّولُهُمْ نُوحٌ ﵇ وَآخِرُهُمْ مُحَمَّدٌ ﷺ وَهُوَ خَاتَمُ النَّبِيِّينَ
+> — رقم الكتاب 239 · رقم الصفحة في الشاملة 24
+
+---
+
+## المستوى الثاني: متوسّط (٢٠٠ نقطة)
+
+### س٦ · معرفة النبيّ ﷺ · ٢٠٠ نقطة
+بماذا نُبّئ النبيّ ﷺ، وبماذا أُرسل؟
+- أ) نُبّئ بـ«اقرأ»، وأُرسل بـ«المدّثّر»
+- ب) نُبّئ بـ«المدّثّر»، وأُرسل بـ«اقرأ»
+- ج) نُبّئ بـ«الفاتحة»، وأُرسل بـ«المزّمّل»
+
+**الجواب:** أ) — ثلاثة الأصول، ص٢٠.
+
+> نبئ باقرأ. وأرسل بالمدثر
+> — رقم الكتاب 239 · رقم الصفحة في الشاملة 20
+
+### س٧ · الإيمان · ٢٠٠ نقطة
+ما أدنى شُعَب الإيمان؟
+- أ) الحياء
+- ب) إماطة الأذى عن الطريق
+- ج) إفشاء السلام
+
+**الجواب:** ب) إماطة الأذى عن الطريق — ثلاثة الأصول، ص١٦.
+
+> فَأَعْلاهَا قَوْلُ لا اله إِلا اللهُ وَأَدْنَاهَا إِمَاطَةُ الأَذَى عَنِ الطَّرِيقِ
+> — رقم الكتاب 239 · رقم الصفحة في الشاملة 16
+
+### س٨ · القدر · ٢٠٠ نقطة
+الإيمانُ بالقدر على كم درجة؟
+- أ) درجةٍ واحدة
+- ب) أربع درجات
+- ج) درجتين، كلُّ درجةٍ تتضمّن شيئين
+
+**الجواب:** ج) — العقيدة الواسطيّة، ص٢١.
+
+> والإيمان بالقدر على درجتين كل درجة تتضمن شيئين
+> — رقم الكتاب 18098 · رقم الصفحة في الشاملة 21
+
+### س٩ · اليوم الآخر · ٢٠٠ نقطة
+كم شفاعةً للنبيّ ﷺ في القيامة؟
+- أ) ثلاث شفاعات
+- ب) شفاعةٌ واحدة
+- ج) سبع شفاعات
+
+**الجواب:** أ) ثلاث شفاعات — العقيدة الواسطيّة، ص٢٠.
+
+> وله ﷺ في القيامة ثلاث شفاعات
+> — رقم الكتاب 18098 · رقم الصفحة في الشاملة 20
+
+### س١٠ · الإيمان · ٢٠٠ نقطة
+ما قولُ أهل السنّة والجماعة في زيادة الإيمان ونقصانه؟
+- أ) لا يزيد ولا ينقص
+- ب) يزيد بالطاعة وينقص بالمعصية
+- ج) يزيد ولا ينقص
+
+**الجواب:** ب) — العقيدة الواسطيّة، ص٢٣.
+
+> وأن الإيمان يزيد بالطاعة وينقص بالمعصية
+> — رقم الكتاب 18098 · رقم الصفحة في الشاملة 23
+
+---
+
+## المستوى الثالث: صعب (٣٠٠ نقطة)
+
+### س١١ · الصفات · ٣٠٠ نقطة
+ذكر ابن تيمية أنّ استواء الله على العرش جاء في القرآن في كم موضع؟
+- أ) ثلاثة مواضع
+- ب) خمسة مواضع
+- ج) سبعة مواضع
+
+**الجواب:** ج) سبعة مواضع — العقيدة الواسطيّة، ص٨.
+
+> في سبعة مواضع: في سورة الأعراف قوله
+> — رقم الكتاب 18098 · رقم الصفحة في الشاملة 8
+
+### س١٢ · الطاغوت · ٣٠٠ نقطة
+الطواغيت كثيرون، فكم رؤوسُهم؟
+- أ) خمسة
+- ب) ثلاثة
+- ج) سبعة
+
+**الجواب:** أ) خمسة — ثلاثة الأصول، ص٢٤.
+
+> وَالطَّوَاغِيتُ كَثِيرُونَ. وَرُؤُوسُهُمْ خَمْسَةٌ
+> — رقم الكتاب 239 · رقم الصفحة في الشاملة 24
+
+### س١٣ · الصحابة · ٣٠٠ نقطة
+كم كان عددُ مَن بايع تحت الشجرة؟
+- أ) ثلاثمئة وبضعة عشر
+- ب) أكثر من ألفٍ وأربعمئة
+- ج) سبعون
+
+**الجواب:** ب) — العقيدة الواسطيّة، ص٢٥.
+
+> وبأنه لا يدخل النار أحد بايع تحت الشجرة كما أخبر به النبي ﷺ بل لقد رضي الله عنهم ورضوا عنه وكانوا أكثر من ألف وأربعمائة
+> — رقم الكتاب 18098 · رقم الصفحة في الشاملة 25
+
+### س١٤ · معرفة النبيّ ﷺ · ٣٠٠ نقطة
+بعد كم سنةٍ من دعوته إلى التوحيد عُرج بالنبيّ ﷺ إلى السماء وفُرضت عليه الصلوات الخمس؟
+- أ) بعد ثلاث سنين
+- ب) بعد ثلاث عشرة سنة
+- ج) بعد عشر سنين
+
+**الجواب:** ج) بعد عشر سنين — ثلاثة الأصول، ص٢١.
+
+> أَخَذَ عَلَى هَذَا عَشْرَ سِنِينَ يَدْعُو إِلَى التَّوْحِيدِ، وَبَعْدَ الْعَشْرِ عُرِجَ بِهِ إِلَى السَّمَاءِ وَفُرِضَتْ عَلَيْهِ الصَّلَواتُ الْخَمْسُ
+> — رقم الكتاب 239 · رقم الصفحة في الشاملة 21
+
+### س١٥ · اليوم الآخر · ٣٠٠ نقطة
+بعد أن يعبر المؤمنون الصراط، أين يقفون فيُقتصّ لبعضهم من بعض؟
+- أ) على قنطرةٍ بين الجنّة والنار
+- ب) عند الحوض
+- ج) عند الميزان
+
+**الجواب:** أ) — العقيدة الواسطيّة، ص٢٠.
+
+> فإذا عبروا عليه وقفوا على قنطرة بين الجنة والنار فيقتص لبعضهم من بعض
+> — رقم الكتاب 18098 · رقم الصفحة في الشاملة 20
+
+---
+
+## مفتاح الأجوبة
+
+| السؤال | ١ | ٢ | ٣ | ٤ | ٥ | ٦ | ٧ | ٨ | ٩ | ١٠ | ١١ | ١٢ | ١٣ | ١٤ | ١٥ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| الجواب | ب | ج | أ | ب | ج | أ | ب | ج | أ | ب | ج | أ | ب | ج | أ |
+
+## كيف أُعدّت هذه الأسئلة
+
+- الخياراتُ الخاطئة من صنع الإعداد، لا من الكتب؛ والكتابُ شاهدٌ للخيار الصحيح وحده.
+- كلُّ نصٍّ أعلاه قوبل بصفحته في الشاملة حرفًا بحرف (بوّابة الإيداع)، ومن المتن وحده لا من الحواشي.
+- قُرئ الكتابان كاملَين: العقيدة الواسطيّة (رقم الصفحة في الشاملة ٢–٣٠)، ورسالة الأصول الثلاثة (رقم الصفحة في الشاملة ٦–٢٥).
+- اجتُنبت مسألةُ التفاضل بين عثمان وعليّ، لأنّ الواسطيّة حكت فيها أكثر من قول.
+
+</script>
+<script type="text/markdown" data-domain="الحديث">
+# مسابقة عائليّة — جولة: الحديث
+
+خمسة عشر سؤالًا: خمسةٌ سهلة (١٠٠ نقطة)، وخمسةٌ متوسّطة (٢٠٠)، وخمسةٌ صعبة (٣٠٠).
+لكلّ سؤالٍ ثلاثةُ خيارات، واحدٌ منها صحيح، وتحته نصُّ الكتاب الذي أُخذ منه الجواب بعزوه.
+
+## الكتب المستعملة
+
+| الكتاب | المؤلّف | المحقّق | رقم الكتاب في الشاملة |
+|---|---|---|---|
+| الأربعون النوويّة (ط دار المنهاج) | النوويّ (ت ٦٧٦هـ) | لا محقّق مذكور في بياناته | ١٢٨٣٦ |
+| بلوغ المرام من أدلّة الأحكام (ط دار القبس) | ابن حجر العسقلانيّ (ت ٨٥٢هـ) | ماهر ياسين الفحل | ١٧٧٥٧ |
+
+الكتابان كلٌّ منهما في مجلّدٍ واحد في الشاملة، فلا رقمَ جزءٍ لهما. و«ص» هي الصفحة المطبوعة، وترقيمُهما في الشاملة موافقٌ للمطبوع.
+ولم يُستعمل من بلوغ المرام إلّا متنُه (الأحاديث وتخريجُ ابن حجر لها)، لا مقدّمةُ المحقّق ولا حواشيه.
+وطوبق اسمُ كلّ مؤلّفٍ ومحقّقٍ على قائمة «بحث الوالدة/الكتب-والمؤلفون-المحظورون.md»، فلم يرد أحدٌ من الثلاثة (مؤلّفان ومحقّق) في تلك القائمة.
+
+---
+
+## المستوى الأوّل: سهل (١٠٠ نقطة)
+
+### س١ · النيّة · ١٠٠ نقطة
+في أوّل حديثٍ من الأربعين النوويّة: «إنّما الأعمالُ بـ…»؟
+- أ) بالمشقّة
+- ب) بالنيّات
+- ج) بالكثرة
+
+**الجواب:** ب) بالنيّات — الأربعون النوويّة، ص٤٦.
+
+> إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى
+> — رقم الكتاب 12836 · رقم الصفحة في الشاملة 12
+
+### س٢ · الأخلاق · ١٠٠ نقطة
+رجلٌ قال للنبيّ ﷺ: «أوصني»، فبماذا أوصاه وردّدها مرارًا؟
+- أ) لا تكذب
+- ب) لا تحسد
+- ج) لا تغضب
+
+**الجواب:** ج) لا تغضب — الأربعون النوويّة، ص٦٨.
+
+> أوصني، قال لا تغضب فردد مراراً، قال لا تغضب
+> — رقم الكتاب 12836 · رقم الصفحة في الشاملة 34
+
+### س٣ · أركان الإسلام · ١٠٠ نقطة
+على كم بُني الإسلام؟
+- أ) على خمس
+- ب) على ثلاث
+- ج) على سبع
+
+**الجواب:** أ) على خمس — الأربعون النوويّة، ص٥٢.
+
+> بني الإسلام على خمس: شهادة أن لا إله إلا الله
+> — رقم الكتاب 12836 · رقم الصفحة في الشاملة 18
+
+### س٤ · الآنية · ١٠٠ نقطة
+نهى النبيّ ﷺ عن الشرب في آنيةِ…؟
+- أ) النحاس
+- ب) الخزف
+- ج) الذهب والفضّة
+
+**الجواب:** ج) الذهب والفضّة — بلوغ المرام، ص٥٣.
+
+> لَا تَشْرَبُوا فِي آنِيَةِ الذَّهَبِ والْفِضَّةِ، وَلَا تَأْكُلُوا فِي صِحَافِهَا
+> — رقم الكتاب 17757 · رقم الصفحة في الشاملة 62
+
+### س٥ · حديث جبريل · ١٠٠ نقطة
+في حديث السؤال عن الإسلام والإيمان والإحسان: مَن كان السائل؟
+- أ) رجلٌ من الأعراب
+- ب) جبريل
+- ج) ميكائيل
+
+**الجواب:** ب) جبريل — الأربعون النوويّة، ص٥١.
+
+> قال فإنه جبريل أتاكم يعلمكم دينكم
+> — رقم الكتاب 12836 · رقم الصفحة في الشاملة 17
+
+---
+
+## المستوى الثاني: متوسّط (٢٠٠ نقطة)
+
+### س٦ · خلق الإنسان · ٢٠٠ نقطة
+كم يومًا يُجمع خلقُ أحدنا في بطن أمّه نطفة؟
+- أ) أربعين يومًا
+- ب) سبعة أيّام
+- ج) ثلاثين يومًا
+
+**الجواب:** أ) أربعين يومًا — الأربعون النوويّة، ص٥٣.
+
+> إن أحدكم يجمع خلقه في بطن أمه أربعين يوماً نطفة
+> — رقم الكتاب 12836 · رقم الصفحة في الشاملة 19
+
+### س٧ · أبواب الخير · ٢٠٠ نقطة
+«رأسُ الأمر الإسلام، وعمودُه…»؟
+- أ) الزكاة
+- ب) الصلاة
+- ج) الجهاد
+
+**الجواب:** ب) الصلاة — الأربعون النوويّة، ص٩٢ (والجهادُ في الحديث نفسه «ذروةُ سنامه» لا عمودُه).
+
+> قال رأس الأمر الإسلام، وعموده الصلاة، وذروة سنامه الجهاد
+> — رقم الكتاب 12836 · رقم الصفحة في الشاملة 58
+
+### س٨ · الآداب · ٢٠٠ نقطة
+في حديث أبي هريرة في بلوغ المرام: كم حقًّا للمسلم على المسلم؟
+- أ) ثلاث
+- ب) عشر
+- ج) ستّ
+
+**الجواب:** ج) ستّ — بلوغ المرام، ص٥٣٠.
+
+> حَقُّ الْمُسْلِمِ عَلَى الْمُسْلِمِ سِتٌّ: إِذَا لَقِيتَهُ فَسَلِّمْ عَلَيْهِ
+> — رقم الكتاب 17757 · رقم الصفحة في الشاملة 1689
+
+### س٩ · زكاة الفطر · ٢٠٠ نقطة
+متى أمر النبيّ ﷺ أن تُؤدّى زكاةُ الفطر؟
+- أ) قبل خروج الناس إلى الصلاة
+- ب) بعد صلاة العيد
+- ج) في أوّل يومٍ من رمضان
+
+**الجواب:** أ) — بلوغ المرام، ص٢٥٠.
+
+> وَأَمَرَ بِهَا أَنْ تُؤَدَّى قَبْلَ خُرُوجِ النَّاسِ إِلَى الصَّلَاةِ
+> — رقم الكتاب 17757 · رقم الصفحة في الشاملة 741
+
+### س١٠ · إنكار المنكر · ٢٠٠ نقطة
+مَن رأى منكرًا، فأيُّ مراتب تغييره «أضعفُ الإيمان»؟
+- أ) التغيير باليد
+- ب) التغيير باللسان
+- ج) الإنكار بالقلب
+
+**الجواب:** ج) الإنكار بالقلب — الأربعون النوويّة، ص١٠٠.
+
+> فإن لم يستطع فبقلبه، وذلك أضعف الإيمان
+> — رقم الكتاب 12836 · رقم الصفحة في الشاملة 66
+
+---
+
+## المستوى الثالث: صعب (٣٠٠ نقطة)
+
+### س١١ · الزهد · ٣٠٠ نقطة
+في حديث «كن في الدنيا كأنّك غريب»: مَن كان يقول بعده: «إذا أمسيتَ فلا تنتظر الصباح»؟
+- أ) ابن عمر
+- ب) أبو هريرة
+- ج) ابن مسعود
+
+**الجواب:** أ) ابن عمر — الأربعون النوويّة، ص١١١.
+
+> وكان ابن عمر رضي الله تعالى عنهما يقول: إذا أمسيت فلا تنتظر الصباح
+> — رقم الكتاب 12836 · رقم الصفحة في الشاملة 77
+
+### س١٢ · فضل الله · ٣٠٠ نقطة
+مَن همّ بحسنةٍ فعملها، كم يكتبها الله له؟
+- أ) حسنةً واحدة
+- ب) عشرَ حسنات إلى سبعمئة ضعف إلى أضعافٍ كثيرة
+- ج) حسنتين
+
+**الجواب:** ب) — الأربعون النوويّة، ص١٠٥.
+
+> وإن هم بها فعملها كتبها الله عنده عشر حسنات إلى سبعمائة ضعف إلى أضعاف كثيرة
+> — رقم الكتاب 12836 · رقم الصفحة في الشاملة 71
+
+### س١٣ · آداب السلام · ٣٠٠ نقطة
+أيُّ هؤلاء يبدأ بالسلام بحسب الحديث؟
+- أ) المارّ على القاعد
+- ب) القاعد على المارّ
+- ج) الكثير على القليل
+
+**الجواب:** أ) المارّ على القاعد — بلوغ المرام، ص٥٣١.
+
+> لِيُسَلِّمِ الصَّغِيرُ عَلَى الْكَبِيرِ، وَالْمَارُّ عَلَى الْقَاعِدِ، وَالْقَلِيلُ عَلَى الْكَثِيرِ
+> — رقم الكتاب 17757 · رقم الصفحة في الشاملة 1695
+
+### س١٤ · آداب المجلس · ٣٠٠ نقطة
+إذا كانوا ثلاثة، فبمَ نهى النبيّ ﷺ؟
+- أ) أن يُسلّم الثلاثة معًا
+- ب) أن يأكلوا من إناءٍ واحد
+- ج) أن يتناجى اثنان دون الثالث
+
+**الجواب:** ج) — بلوغ المرام، ص٥٣١.
+
+> إِذَا كُنْتُمْ ثَلَاثَةً، فَلَا يَتَنَاجَى اثْنَانِ دُونَ الْآخَرِ
+> — رقم الكتاب 17757 · رقم الصفحة في الشاملة 1692
+
+### س١٥ · الحديث القدسيّ · ٣٠٠ نقطة
+في حديث «يا عبادي»: لو سأل الخلقُ كلُّهم فأعطى الله كلَّ واحدٍ مسألته، ما نقص ذلك ممّا عنده إلّا كما ينقص…؟
+- أ) الدرهم من الكنز
+- ب) المِخْيَط إذا أُدخل البحر
+- ج) القطرة من السحاب
+
+**الجواب:** ب) المِخْيَط إذا أُدخل البحر — الأربعون النوويّة، ص٨١.
+
+> ما نقص ذلك مما عندي إلا كما ينقص المخيط إذا أدخل البحر
+> — رقم الكتاب 12836 · رقم الصفحة في الشاملة 47
+
+---
+
+## مفتاح الأجوبة
+
+| السؤال | ١ | ٢ | ٣ | ٤ | ٥ | ٦ | ٧ | ٨ | ٩ | ١٠ | ١١ | ١٢ | ١٣ | ١٤ | ١٥ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| الجواب | ب | ج | أ | ج | ب | أ | ب | ج | أ | ج | أ | ب | أ | ج | ب |
+
+## كيف أُعدّت هذه الأسئلة
+
+- الخياراتُ الخاطئة من صنع الإعداد، لا من الكتب؛ والكتابُ شاهدٌ للخيار الصحيح وحده.
+- كلُّ نصٍّ أعلاه قوبل بصفحته في الشاملة حرفًا بحرف (بوّابة الإيداع)، ومن المتن وحده لا من الحواشي، ولا ممّا زاده المحقّق بين معقوفين.
+- قُرئت الأربعون النوويّة كاملةً (رقم الصفحة في الشاملة ١٢–٨١)، ومن بلوغ المرام أبوابٌ مختارة: أوّلُ كتاب الطهارة (باب المياه وباب الآنية)، وباب صدقة الفطر، وأوّلُ باب الأدب من كتاب الجامع.
+- اختيرت أحاديثُ قال فيها الكتابُ «رواه البخاري ومسلم» أو «رواه مسلم» أو «متّفق عليه»، فلا يتوقّف الجوابُ على خلافٍ في التصحيح والتضعيف. واجتُنبت الأحاديثُ التي ذكر فيها الكتابُ تحسينًا مختلفًا فيه أو تضعيفًا (كحديث «لا ضرر ولا ضرار» وحديث القلّتين).
+- واجتُنب ما جاء فيه «وفي رواية» بلفظٍ يغيّر الجواب.
+
+</script>
+<script type="text/markdown" data-domain="قصص الأنبياء">
+# مسابقة عائليّة — جولة: قصص الأنبياء
+
+خمسة عشر سؤالًا: خمسةٌ سهلة (١٠٠ نقطة)، وخمسةٌ متوسّطة (٢٠٠)، وخمسةٌ صعبة (٣٠٠).
+لكلّ سؤالٍ ثلاثةُ خيارات، واحدٌ منها صحيح، وتحته نصُّ الكتاب الذي أُخذ منه الجواب بعزوه.
+
+## الكتاب المستعمل
+
+| الكتاب | المؤلّف | المحقّق | رقم الكتاب في الشاملة |
+|---|---|---|---|
+| قصص الأنبياء (من البداية والنهاية، ط دار التأليف) | ابن كثير (ت ٧٧٤هـ) | مصطفى عبد الواحد | ٩٣٢ |
+
+الكتاب في مجلّدين في الشاملة، وترقيمُ الصفحات يبدأ من جديد في كلّ مجلّد؛ فكُتب في سطر الجواب «جX صY»، و«ص» هي الصفحة المطبوعة، وترقيمُه في الشاملة موافقٌ للمطبوع.
+وطوبق اسمُ المؤلّف والمحقّق على قائمة «بحث الوالدة/الكتب-والمؤلفون-المحظورون.md»، فلم يرد أحدٌ منهما في تلك القائمة.
+
+---
+
+## المستوى الأوّل: سهل (١٠٠ نقطة)
+
+### س١ · نوح · ١٠٠ نقطة
+في حديث الشفاعة: مَن يقول له الناسُ يوم القيامة «أنت أوّلُ الرسل إلى أهل الأرض»؟
+- أ) نوح
+- ب) آدم
+- ج) إبراهيم
+
+**الجواب:** أ) نوح — قصص الأنبياء، ج١ ص٨٨.
+
+> يَا نُوحُ، أَنْتَ أَوَّلُ الرُّسُلِ إِلَى أَهْلِ الْأَرْضِ
+> — رقم الكتاب 932 · رقم الصفحة في الشاملة 105
+
+### س٢ · صالح · ١٠٠ نقطة
+مَن النبيُّ الذي أُرسل إلى ثمود؟
+- أ) هود
+- ب) شعيب
+- ج) صالح
+
+**الجواب:** ج) صالح — قصص الأنبياء، ج١ ص١٤٥.
+
+> وَإِلَى ثَمُودَ أَخَاهُمْ صَالِحًا قَالَ يَا قَوْمِ اعْبُدُوا اللَّهَ
+> — رقم الكتاب 932 · رقم الصفحة في الشاملة 162
+
+### س٣ · إبراهيم · ١٠٠ نقطة
+ماذا قال إبراهيمُ الخليل حين أُلقي في النار؟
+- أ) ربّ اغفر لي
+- ب) حسبنا الله ونعم الوكيل
+- ج) إنّا لله وإنّا إليه راجعون
+
+**الجواب:** ب) حسبنا الله ونعم الوكيل — قصص الأنبياء، ج١ ص١٨٢.
+
+> ثُمَّ أَلْقَوْهُ مِنْهُ إِلَى النَّارِ قَالَ: حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ
+> — رقم الكتاب 932 · رقم الصفحة في الشاملة 199
+
+### س٤ · موسى · ١٠٠ نقطة
+ألقى موسى عصاه أمام فرعون، فماذا صارت؟
+- أ) شجرة
+- ب) حجرًا
+- ج) ثعبانًا مبينًا
+
+**الجواب:** ج) ثعبانًا مبينًا — قصص الأنبياء، ج٢ ص٣٦.
+
+> أَلْقَى عَصَاهُ فَإِذَا هِيَ ثُعْبَانٌ مُبِينٌ، أَيْ عَظِيمُ الشَّكْلِ
+> — رقم الكتاب 932 · رقم الصفحة في الشاملة 450
+
+### س٥ · سليمان · ١٠٠ نقطة
+قال سليمان: «يا أيّها الناس عُلِّمنا…»؟
+- أ) صنعةَ الدروع
+- ب) منطقَ الطير
+- ج) تعبيرَ الرؤى
+
+**الجواب:** ب) منطق الطير — قصص الأنبياء، ج٢ ص٢٨٤.
+
+> وَقَالَ يَا أَيُّهَا النَّاسُ عُلِّمْنَا مَنْطِقَ الطَّيْرِ
+> — رقم الكتاب 932 · رقم الصفحة في الشاملة 698
+
+---
+
+## المستوى الثاني: متوسّط (٢٠٠ نقطة)
+
+### س٦ · هاجر وإسماعيل · ٢٠٠ نقطة
+لمّا عطشت أمُّ إسماعيل وعطش ابنها، أيَّ جبلٍ وجدته أقربَ جبلٍ إليها فقامت عليه؟
+- أ) الصفا
+- ب) المروة
+- ج) جبلًا آخر بعيدًا
+
+**الجواب:** أ) الصفا — قصص الأنبياء، ج١ ص٢٠٤.
+
+> فَوَجَدَتِ الصَّفَا أَقْرَبَ جَبَلٍ فِي الْأَرْضِ يَلِيهَا فَقَامَتْ عَلَيْهِ
+> — رقم الكتاب 932 · رقم الصفحة في الشاملة 221
+
+### س٧ · هاجر وإسماعيل · ٢٠٠ نقطة
+ما القبيلةُ التي نزلت عند أمّ إسماعيل حين ظهر ماءُ زمزم، وتعلّم منها إسماعيلُ العربيّة؟
+- أ) خزاعة
+- ب) جُرهم
+- ج) قريش
+
+**الجواب:** ب) جُرهم — قصص الأنبياء، ج١ ص٢٠٥.
+
+> حَتَّى مَرَّتْ بِهِمْ رُفْقَةٌ مِنْ جُرْهُمٍ، أَوْ أَهْلُ بَيْتٍ مِنْ جُرْهُمٍ
+> — رقم الكتاب 932 · رقم الصفحة في الشاملة 222
+
+### س٨ · موسى · ٢٠٠ نقطة
+أدخل موسى يدَه في جيبه ثمّ أخرجها، فكيف خرجت؟
+- أ) سوداء
+- ب) كما كانت لم تتغيّر
+- ج) كفلقة القمر تتلألأ نورًا
+
+**الجواب:** ج) — قصص الأنبياء، ج٢ ص٣٦.
+
+> أَخْرَجَهَا وَهِيَ كَفِلْقَةِ الْقَمَرِ تَتَلَأْلَأُ نُورًا يَبْهَرُ الْأَبْصَارَ
+> — رقم الكتاب 932 · رقم الصفحة في الشاملة 450
+
+### س٩ · إبراهيم وإسماعيل · ٢٠٠ نقطة
+زار إبراهيمُ بيتَ ابنه إسماعيل فلم يجده، فشكت إليه امرأتُه الضيقَ والشدّة. فبماذا أوصاها أن تقول لزوجها؟
+- أ) أن يغيّر عتبةَ بابه
+- ب) أن يرحل عن مكّة
+- ج) أن يلحق به في الشام
+
+**الجواب:** أ) أن يغيّر عتبة بابه — قصص الأنبياء، ج١ ص٢٠٦.
+
+> فَإِذَا جَاءَ زَوْجُكِ فَاقْرَئِي ﵇ وَقُولِي لَهُ يُغَيِّرُ عَتَبَةَ بَابِهِ
+> — رقم الكتاب 932 · رقم الصفحة في الشاملة 223
+
+### س١٠ · عيسى · ٢٠٠ نقطة
+ما أوّلُ ما تكلّم به عيسى ﵇ وهو في المهد؟
+- أ) أمّي بريئة
+- ب) السلام عليكم
+- ج) إنّي عبد الله
+
+**الجواب:** ج) إنّي عبد الله — قصص الأنبياء، ج٢ ص٣٩٦.
+
+> قَالَ إِنِّي عبد الله " اعْتَرَفَ لِرَبِّهِ تَعَالَى بِالْعُبُودِيَّةِ
+> — رقم الكتاب 932 · رقم الصفحة في الشاملة 810
+
+---
+
+## المستوى الثالث: صعب (٣٠٠ نقطة)
+
+### س١١ · إبراهيم وإسماعيل · ٣٠٠ نقطة
+في زيارة إبراهيم الثانية سأل امرأةَ إسماعيل عن طعامهم وشرابهم، ثمّ دعا لهم بالبركة. في أيّ شيئين؟
+- أ) التمر والحَبّ
+- ب) اللحم والماء
+- ج) اللبن والعسل
+
+**الجواب:** ب) اللحم والماء — قصص الأنبياء، ج١ ص٢٠٦.
+
+> اللَّهُمَّ بَارِكْ لَهُمْ فِي اللَّحْمِ وَالْمَاءِ
+> — رقم الكتاب 932 · رقم الصفحة في الشاملة 223
+
+### س١٢ · صالح · ٣٠٠ نقطة
+أين كانت ثمودُ تسكن؟
+- أ) الحِجر الذي بين الحجاز وتبوك
+- ب) الأحقاف
+- ج) مَدين
+
+**الجواب:** أ) الحِجر الذي بين الحجاز وتبوك — قصص الأنبياء، ج١ ص١٤٥.
+
+> وَكَانُوا عَرَبًا مِنَ الْعَارِبَةِ يَسْكُنُونَ الْحِجْرَ الَّذِي بَيْنَ الْحِجَازِ وَتَبُوكَ
+> — رقم الكتاب 932 · رقم الصفحة في الشاملة 162
+
+### س١٣ · نوح · ٣٠٠ نقطة
+في حديث الشفاعة: بماذا سمّى اللهُ نوحًا؟
+- أ) خليلَ الله
+- ب) كليمَ الله
+- ج) عبدًا شكورًا
+
+**الجواب:** ج) عبدًا شكورًا — قصص الأنبياء، ج١ ص٨٨.
+
+> وَسَمَّاكَ اللَّهُ عَبْدًا شَكُورًا
+> — رقم الكتاب 932 · رقم الصفحة في الشاملة 105
+
+### س١٤ · يونس · ٣٠٠ نقطة
+لمّا كذّب قومُ يونس دعوتَه خرج من بينهم، فبعد كم وعدهم حلولَ العذاب؟
+- أ) بعد سبع
+- ب) بعد ثلاث
+- ج) بعد أربعين
+
+**الجواب:** ب) بعد ثلاث — قصص الأنبياء، ج١ ص٣٨٧.
+
+> فَلَمَّا طَالَ ذَلِكَ عَلَيْهِ مَنْ أَمْرِهُمْ خَرَجَ مِنْ بَيْنِ أَظْهَرِهِمْ، وَوَعَدَهُمْ حُلُولَ الْعَذَابِ بِهِمْ بَعْدَ ثَلَاثٍ
+> — رقم الكتاب 932 · رقم الصفحة في الشاملة 404
+
+### س١٥ · سليمان · ٣٠٠ نقطة
+في قوله تعالى «وورث سليمانُ داود»: ماذا ورث سليمانُ من أبيه؟
+- أ) النبوّةَ والمُلك
+- ب) المالَ دون إخوته
+- ج) الخيلَ والذهب
+
+**الجواب:** أ) النبوّة والملك — قصص الأنبياء، ج٢ ص٢٨٤.
+
+> أَيْ وَرِثَهُ فِي النُّبُوَّةِ وَالْمُلْكِ، وَلَيْسَ الْمُرَادُ وَرثهُ فِي الْمَالِ
+> — رقم الكتاب 932 · رقم الصفحة في الشاملة 698
+
+---
+
+## مفتاح الأجوبة
+
+| السؤال | ١ | ٢ | ٣ | ٤ | ٥ | ٦ | ٧ | ٨ | ٩ | ١٠ | ١١ | ١٢ | ١٣ | ١٤ | ١٥ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| الجواب | أ | ج | ب | ج | ب | أ | ب | ج | أ | ج | ب | أ | ج | ب | أ |
+
+## كيف أُعدّت هذه الأسئلة
+
+- الخياراتُ الخاطئة من صنع الإعداد، لا من الكتاب؛ والكتابُ شاهدٌ للخيار الصحيح وحده.
+- كلُّ نصٍّ أعلاه قوبل بصفحته في الشاملة حرفًا بحرف (بوّابة الإيداع)، ومن المتن وحده لا من الحواشي، ولا ممّا زاده المحقّق بين معقوفين.
+- لم يُقرأ الكتابُ كلُّه، بل صفحاتٌ مختارة: نوح (رقم الصفحة في الشاملة ١٠٥)، وأوّل قصّة صالح (١٦٢)، وإلقاء إبراهيم في النار (١٩٩–٢٠٠)، وقصّة هاجر وإسماعيل وبناء البيت من رواية البخاريّ (٢٢٠–٢٢٤)، ويونس (٤٠٣–٤٠٩)، وآيات موسى (٤٥٠)، وأوّل قصّة سليمان (٦٩٨)، وكلام عيسى في المهد (٨٠٩–٨١٠).
+- اجتُنبت المواضعُ التي حكى فيها ابنُ كثير أكثر من قول: كنسب هود (و«يُقال» فيه أقوال)، ومدّة لبث يونس في بطن الحوت (قال: «وَقَدِ اخْتَلَفُوا»)، وابتلاع حوتٍ آخر للحوت («وقيل»)، وما حكاه عن السلف في نار إبراهيم من أقوال متعدّدة، وعدد مرّات الإسهال المنسوب إلى فرعون («حتّى قيل»)، وعددِ قوم يونس الزائد على مئة ألف («وَاخْتَلَفُوا فِي الزِّيَادَةِ»).
+- واستُبدل سؤالُ إعادة القرعة على يونس ثلاث مرّات، لأنّ الكتاب نقله بصيغة «قالوا» عن رواةٍ غير مسمَّين.
+- واجتُنبت أخبارُ أهل الكتاب التي نبّه عليها الكتاب، كقصّة روبيل في الجبّ، وما نسبه ابن جرير إلى تاريخه في اتّهام زكريّا.
+
+</script>
+<script type="text/markdown" data-domain="الأذكار والآداب">
+# مسابقة عائليّة — جولة: الأذكار والآداب
+
+خمسة عشر سؤالًا: خمسةٌ سهلة (١٠٠ نقطة)، وخمسةٌ متوسّطة (٢٠٠)، وخمسةٌ صعبة (٣٠٠).
+لكلّ سؤالٍ ثلاثةُ خيارات، واحدٌ منها صحيح، وتحته نصُّ الكتاب الذي أُخذ منه الجواب بعزوه.
+
+## الكتب المستعملة
+
+| الكتاب | المؤلّف | المحقّق | رقم الكتاب في الشاملة |
+|---|---|---|---|
+| الأذكار (ط دار ابن كثير) | النوويّ (ت ٦٧٦هـ) | محيي الدين مستو | ١٣٥٦٦ |
+| رياض الصالحين (ط دار ابن كثير) | النوويّ (ت ٦٧٦هـ) | ماهر ياسين الفحل | ٢٣٤٨ |
+
+الكتابان كلٌّ منهما في مجلّدٍ واحد في الشاملة، فلا رقمَ جزءٍ لهما. و«ص» هي الصفحة المطبوعة، وترقيمُهما في الشاملة موافقٌ للمطبوع.
+ولم يُستعمل من الأذكار ترجمةُ المؤلّف التي قدّم بها المحقّق، ولا من الكتابين شيءٌ من الحواشي.
+وطوبق اسمُ المؤلّف والمحقّقَين على قائمة «بحث الوالدة/الكتب-والمؤلفون-المحظورون.md»، فلم يرد أحدٌ من الثلاثة في تلك القائمة.
+
+---
+
+## المستوى الأوّل: سهل (١٠٠ نقطة)
+
+### س١ · أذكار الخلاء · ١٠٠ نقطة
+ماذا كان النبيّ ﷺ يقول عند دخول الخلاء؟
+- أ) بسم الله، توكّلت على الله
+- ب) غفرانك
+- ج) اللهمّ إنّي أعوذ بك من الخُبث والخبائث
+
+**الجواب:** ج) — الأذكار، ص٧٥.
+
+> اللَّهُمَّ إني أعُوذُ بِكَ مِنَ الخُبْثِ وَالخَبَائث
+> — رقم الكتاب 13566 · رقم الصفحة في الشاملة 57
+
+### س٢ · أذكار الاستيقاظ · ١٠٠ نقطة
+ماذا كان النبيّ ﷺ يقول إذا استيقظ من نومه؟
+- أ) الحمد لله الذي أحيانا بعدما أماتنا وإليه النشور
+- ب) باسمك اللهمّ أحيا وأموت
+- ج) سبحان الله وبحمده
+
+**الجواب:** أ) — الأذكار، ص٦٦ (و«باسمك اللهمّ أحيا وأموت» في الحديث نفسه ذكرُ النوم لا الاستيقاظ).
+
+> الحَمْدُ لِلَّهِ الَّذي أحْيانا بَعْدَما أماتَنا وإلَيْهِ النشُورُ
+> — رقم الكتاب 13566 · رقم الصفحة في الشاملة 48
+
+### س٣ · الاستئذان · ١٠٠ نقطة
+كم مرّةً يستأذن الزائر، فإن لم يُؤذن له رجع؟
+- أ) مرّةً واحدة
+- ب) ثلاثًا
+- ج) خمسًا
+
+**الجواب:** ب) ثلاثًا — رياض الصالحين، ص٢٦٨.
+
+> الاسْتِئْذَانُ ثَلاثٌ، فَإنْ أُذِنَ لَكَ وَإِلاَّ فَارْجِعْ
+> — رقم الكتاب 2348 · رقم الصفحة في الشاملة 990
+
+### س٤ · آداب المسجد · ١٠٠ نقطة
+بأيّ رِجلٍ يُستحبّ أن يدخل المسجد؟
+- أ) باليمنى
+- ب) باليسرى
+- ج) لا فرق بينهما
+
+**الجواب:** أ) باليمنى، ويخرج باليسرى — الأذكار، ص٨٤.
+
+> ويقدّم رجله اليمنى في الدخول، ويقدّم اليسرى في الخروج
+> — رقم الكتاب 13566 · رقم الصفحة في الشاملة 66
+
+### س٥ · العطاس · ١٠٠ نقطة
+إذا قيل للعاطس «يرحمك الله»، فبماذا يردّ؟
+- أ) وإيّاكم
+- ب) جزاك الله خيرًا
+- ج) يهديكم الله ويُصلح بالكم
+
+**الجواب:** ج) — رياض الصالحين، ص٢٧٠.
+
+> فإذَا قَالَ لَهُ: يَرْحَمُكَ اللهُ، فَليَقُلْ: يَهْدِيكُمُ اللهُ وَيُصْلِحُ بَالَكُمْ
+> — رقم الكتاب 2348 · رقم الصفحة في الشاملة 999
+
+---
+
+## المستوى الثاني: متوسّط (٢٠٠ نقطة)
+
+### س٦ · النوم والاستيقاظ · ٢٠٠ نقطة
+كم عُقدةً يعقد الشيطان على قافية رأس النائم؟
+- أ) عقدةً واحدة
+- ب) ثلاثَ عُقَد
+- ج) سبعَ عُقَد
+
+**الجواب:** ب) ثلاث عُقَد — الأذكار، ص٦٦.
+
+> يَعْقِدُ الشَّيْطانُ على قافِيةِ رأسِ أحَدِكُم إذا هُوَ نَامَ ثَلاثَ عُقَدٍ
+> — رقم الكتاب 13566 · رقم الصفحة في الشاملة 48
+
+### س٧ · الاستئذان · ٢٠٠ نقطة
+مِن أجلِ ماذا جُعل الاستئذان؟
+- أ) من أجل السمع
+- ب) من أجل الطعام
+- ج) من أجل البصر
+
+**الجواب:** ج) من أجل البصر — رياض الصالحين، ص٢٦٩.
+
+> إنَّمَا جُعِلَ الاسْتِئذَانُ مِنْ أَجْلِ البَصَرِ
+> — رقم الكتاب 2348 · رقم الصفحة في الشاملة 991
+
+### س٨ · آداب الطعام · ٢٠٠ نقطة
+مَن نسي التسمية في أوّل طعامه، فماذا يقول إذا تذكّر؟
+- أ) باسم الله أوّلَه وآخرَه
+- ب) الحمد لله
+- ج) لا يقول شيئًا، ويترك الطعام
+
+**الجواب:** أ) — الأذكار، ص٣٧٠.
+
+> فإنْ نَسِيَ أنْ يَذْكُر اسْمَ اللَّهِ تَعالى في أوَّلِهِ فَلْيَقُلْ: باسم اللَّهِ أوَّلَهُ وآخِرَهُ
+> — رقم الكتاب 13566 · رقم الصفحة في الشاملة 352
+
+### س٩ · آداب الشرب · ٢٠٠ نقطة
+كم مرّةً كان النبيّ ﷺ يتنفّس في الشراب (أي خارج الإناء)؟
+- أ) مرّةً واحدة
+- ب) ثلاثًا
+- ج) سبعًا
+
+**الجواب:** ب) ثلاثًا — رياض الصالحين، ص٢٤١.
+
+> كَانَ يَتَنَفَّسُ في الشَّرابِ ثَلاثًا
+> — رقم الكتاب 2348 · رقم الصفحة في الشاملة 870
+
+### س١٠ · أذكار الصباح والمساء · ٢٠٠ نقطة
+ما اسمُ الذكر الذي أوّله: «اللهمّ أنت ربّي لا إله إلّا أنت خلقتني»؟
+- أ) سيّد الاستغفار
+- ب) دعاء الاستفتاح
+- ج) دعاء الكرب
+
+**الجواب:** أ) سيّد الاستغفار — الأذكار، ص١٤٧.
+
+> سَيِّدُ الاسْتِغْفَارِ: اللَّهُمَّ أنْتَ رَبِّي لا إِلهَ إِلَاّ أنْتَ خَلَقْتَنِي
+> — رقم الكتاب 13566 · رقم الصفحة في الشاملة 129
+
+---
+
+## المستوى الثالث: صعب (٣٠٠ نقطة)
+
+### س١١ · السلام · ٣٠٠ نقطة
+لمّا سلّم آدمُ على الملائكة فردّوا عليه، ماذا زادوه في الردّ؟
+- أ) وبركاته
+- ب) ومغفرته
+- ج) ورحمة الله
+
+**الجواب:** ج) ورحمة الله — الأذكار، ص٣٨٨.
+
+> فَقالُوا: السَّلامُ عَلَيْكَ وَرَحْمَةُ اللَّهُ، فَزَادُوهُ: وَرَحْمَةُ اللَّهِ
+> — رقم الكتاب 13566 · رقم الصفحة في الشاملة 370
+
+### س١٢ · آداب الشرب · ٣٠٠ نقطة
+شرب النبيّ ﷺ وعن يمينه غلامٌ وعن يساره أشياخ، فاستأذن الغلامَ أن يُعطي الأشياخ فأبى. مَن هذا الغلام؟
+- أ) أنس بن مالك
+- ب) ابن عبّاس
+- ج) ابن عمر
+
+**الجواب:** ب) ابن عبّاس — رياض الصالحين، ص٢٤١.
+
+> قَوْله: «تَلَّهُ» أيْ وَضَعَهُ. وهذا الغلامُ هُوَ ابْنُ عباس
+> — رقم الكتاب 2348 · رقم الصفحة في الشاملة 874
+
+### س١٣ · الاستئذان · ٣٠٠ نقطة
+دقّ جابرٌ الباب، فقال النبيّ ﷺ: «من هذا؟»، فأجاب بكلمةٍ كرهها النبيّ ﷺ. ما هي؟
+- أ) جابر
+- ب) صاحبك
+- ج) أنا
+
+**الجواب:** ج) أنا — رياض الصالحين، ص٢٧٠.
+
+> فَقُلتُ: أَنَا، فَقَالَ: «أنَا، أنَا!» كَأنَّهُ كَرِهَهَا
+> — رقم الكتاب 2348 · رقم الصفحة في الشاملة 997
+
+### س١٤ · السلام · ٣٠٠ نقطة
+في حديث البراء بن عازب: بكم أمرنا رسولُ الله ﷺ، منها عيادةُ المريض واتّباعُ الجنائز؟
+- أ) بسبع
+- ب) بثلاث
+- ج) بعشر
+
+**الجواب:** أ) بسبع — الأذكار، ص٣٨٨.
+
+> بسبع: بعيادةِ المريض، واتِّباعِ الجنائز، وتشميتِ العاطسِ
+> — رقم الكتاب 13566 · رقم الصفحة في الشاملة 370
+
+### س١٥ · أذكار الصباح والمساء · ٣٠٠ نقطة
+مَن قال حين يُصبح وحين يُمسي «سبحان الله وبحمده» كم مرّةً، لم يأتِ أحدٌ يوم القيامة بأفضل ممّا جاء به إلّا من قال مثلَه أو زاد؟
+- أ) عشر مرّات
+- ب) مئة مرّة
+- ج) ثلاثًا وثلاثين مرّة
+
+**الجواب:** ب) مئة مرّة — الأذكار، ص١٤٧.
+
+> مَنْ قالَ حِينَ يُصْبحُ وَحِينَ يُمْسِي: سُبْحانَ اللَّهِ وبِحَمْدِهِ مِئَةَ مَرَّةٍ
+> — رقم الكتاب 13566 · رقم الصفحة في الشاملة 129
+
+---
+
+## مفتاح الأجوبة
+
+| السؤال | ١ | ٢ | ٣ | ٤ | ٥ | ٦ | ٧ | ٨ | ٩ | ١٠ | ١١ | ١٢ | ١٣ | ١٤ | ١٥ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| الجواب | ج | أ | ب | أ | ج | ب | ج | أ | ب | أ | ج | ب | ج | أ | ب |
+
+## كيف أُعدّت هذه الأسئلة
+
+- الخياراتُ الخاطئة من صنع الإعداد، لا من الكتب؛ والكتابُ شاهدٌ للخيار الصحيح وحده.
+- كلُّ نصٍّ أعلاه قوبل بصفحته في الشاملة حرفًا بحرف (بوّابة الإيداع)، ومن المتن وحده لا من الحواشي.
+- قُرئت من الأذكار أبوابٌ مختارة: الاستيقاظ، والخلاء، ودخول المسجد، وأوّل أذكار الصباح والمساء، والتسمية عند الأكل، وعيب الطعام، وأوّل كتاب السلام. ومن رياض الصالحين: أدب الشرب، والشرب قائمًا، والاستئذان، وتشميت العاطس.
+- اجتُنب ما ذكر فيه الكتابُ روايةً أخرى تغيّر الجواب: كحديث «ما عاب رسول الله طعامًا قطّ» (ففيه: وإن كرهه تركه، وفي رواية لمسلم: سكت)، وحديث وضع اليد على الفم عند العطاس (ففيه شكّ الراوي: خفض أو غضّ).
+- واجتُنب ما ضعّفه الكتابُ نفسُه، كذكر «بسم الله» عند دخول الكنيف (قال فيه الترمذي: إسناده ليس بالقويّ).
+
+</script>
+<script type="text/markdown" data-domain="التاريخ الإسلامي">
+# مسابقة عائليّة — جولة: التاريخ الإسلاميّ والخلفاء
+
+خمسة عشر سؤالًا: خمسةٌ سهلة (١٠٠ نقطة)، وخمسةٌ متوسّطة (٢٠٠)، وخمسةٌ صعبة (٣٠٠).
+لكلّ سؤالٍ ثلاثةُ خيارات، واحدٌ منها صحيح، وتحته نصُّ الكتاب الذي أُخذ منه الجواب بعزوه.
+
+## الكتاب المستعمل
+
+| الكتاب | المؤلّف | المحقّق | رقم الكتاب في الشاملة |
+|---|---|---|---|
+| تاريخ الخلفاء (ط مطبعة السعادة، ١٣٧١هـ) | السيوطيّ (ت ٩١١هـ) | محمد محيي الدين عبد الحميد | ٣٠١٨١ |
+
+الكتاب في مجلّدٍ واحد في الشاملة، فلا رقمَ جزءٍ له. و«ص» هي الصفحة المطبوعة، وترقيمُه في الشاملة موافقٌ للمطبوع.
+وطوبق اسمُ المؤلّف والمحقّق على قائمة «بحث الوالدة/الكتب-والمؤلفون-المحظورون.md»، فلم يرد أحدٌ منهما في تلك القائمة.
+
+---
+
+## المستوى الأوّل: سهل (١٠٠ نقطة)
+
+### س١ · عمر بن الخطّاب · ١٠٠ نقطة
+مَن أوّلُ خليفةٍ سُمّي «أمير المؤمنين»؟
+- أ) أبو بكر الصدّيق
+- ب) عثمان بن عفّان
+- ج) عمر بن الخطّاب
+
+**الجواب:** ج) عمر بن الخطّاب — تاريخ الخلفاء، ص١٣٦ (فصل أوليّات عمر).
+
+> قال العسكري: هو أول من سمى أمير المؤمنين
+> — رقم الكتاب 30181 · رقم الصفحة في الشاملة 134
+
+### س٢ · عمر بن الخطّاب · ١٠٠ نقطة
+مَن أوّلُ مَن كتب التاريخ (من الهجرة)؟
+- أ) عمر بن الخطّاب
+- ب) أبو بكر الصدّيق
+- ج) معاوية بن أبي سفيان
+
+**الجواب:** أ) عمر بن الخطّاب — تاريخ الخلفاء، ص١٣٨.
+
+> أول من كتب التاريخ عمر بن الخطاب لسنتين ونصف من خلافته
+> — رقم الكتاب 30181 · رقم الصفحة في الشاملة 136
+
+### س٣ · جمع القرآن · ١٠٠ نقطة
+مقتلُ القرّاء في أيّ وقعةٍ دعا عمرَ إلى أن يشير على أبي بكر بجمع القرآن؟
+- أ) بدر
+- ب) اليمامة
+- ج) اليرموك
+
+**الجواب:** ب) اليمامة — تاريخ الخلفاء، ص٧٧.
+
+> إن القتل قد استحر يوم اليمامة بالناس
+> — رقم الكتاب 30181 · رقم الصفحة في الشاملة 75
+
+### س٤ · جمع القرآن · ١٠٠ نقطة
+مَن الذي كلّفه أبو بكر بتتبّع القرآن وجمعه؟
+- أ) زيد بن ثابت
+- ب) أبيّ بن كعب
+- ج) عبد الله بن مسعود
+
+**الجواب:** أ) زيد بن ثابت — تاريخ الخلفاء، ص٧٧.
+
+> قال زيد: وعمر عنده جالس لا يتكلم فقال أبو بكر: إنك شاب عاقل ولا نتهمك وقد كنت تكتب الوحي لرسول الله ﷺ فتتبع القرآن فاجمعه
+> — رقم الكتاب 30181 · رقم الصفحة في الشاملة 75
+
+### س٥ · الدولة العبّاسيّة · ١٠٠ نقطة
+مَن أوّلُ خلفاء بني العبّاس؟
+- أ) أبو جعفر المنصور
+- ب) هارون الرشيد
+- ج) السفّاح
+
+**الجواب:** ج) السفّاح — تاريخ الخلفاء، ص٢٥٦.
+
+> السفاح أول خلفاء بني العباس أبو العباس عبد الله بن محمد بن علي
+> — رقم الكتاب 30181 · رقم الصفحة في الشاملة 254
+
+---
+
+## المستوى الثاني: متوسّط (٢٠٠ نقطة)
+
+### س٦ · جمع القرآن · ٢٠٠ نقطة
+كانت الصحفُ التي جُمع فيها القرآن عند أبي بكر ثمّ عند عمر، فعند مَن صارت بعد عمر؟
+- أ) عائشة
+- ب) حفصة بنت عمر
+- ج) عثمان بن عفّان
+
+**الجواب:** ب) حفصة بنت عمر — تاريخ الخلفاء، ص٧٧.
+
+> ثم عند عمر حتى توفاه الله ثم عند حفصة بنت عمر
+> — رقم الكتاب 30181 · رقم الصفحة في الشاملة 75
+
+### س٧ · أبو بكر الصدّيق · ٢٠٠ نقطة
+مَن أوّلُ مَن سمّى القرآنَ «مصحفًا»؟
+- أ) عثمان بن عفّان
+- ب) عمر بن الخطّاب
+- ج) أبو بكر الصدّيق
+
+**الجواب:** ج) أبو بكر الصدّيق — تاريخ الخلفاء، ص٧٧ (فصل أوليّات أبي بكر).
+
+> وأول من سماه مصحفاً وتقدم دليل ذلك وأول من سمي خليفة
+> — رقم الكتاب 30181 · رقم الصفحة في الشاملة 75
+
+### س٨ · عمر بن الخطّاب · ٢٠٠ نقطة
+مَن صلّى على عمر بن الخطّاب في المسجد؟
+- أ) صهيب
+- ب) عثمان بن عفّان
+- ج) عليّ بن أبي طالب
+
+**الجواب:** أ) صهيب — تاريخ الخلفاء، ص١٣٦.
+
+> وصلى عليه صهيب في المسجد
+> — رقم الكتاب 30181 · رقم الصفحة في الشاملة 134
+
+### س٩ · عثمان بن عفّان · ٢٠٠ نقطة
+مَن أوّلُ مَن أمر بالأذان الأوّل في الجمعة؟
+- أ) عمر بن الخطّاب
+- ب) معاوية بن أبي سفيان
+- ج) عثمان بن عفّان
+
+**الجواب:** ج) عثمان بن عفّان — تاريخ الخلفاء، ص١٦٤ (فصل أوليّات عثمان).
+
+> وأول من أمر بالأذان الأول في الجمعة وأول من رزق المؤذنين
+> — رقم الكتاب 30181 · رقم الصفحة في الشاملة 162
+
+### س١٠ · الدولة العبّاسيّة · ٢٠٠ نقطة
+في أيّ مدينةٍ بويع السفّاحُ بالخلافة؟
+- أ) دمشق
+- ب) الكوفة
+- ج) بغداد
+
+**الجواب:** ب) الكوفة — تاريخ الخلفاء، ص٢٥٧.
+
+> فاجتمع إليه شيعتهم وبويع بالخلافة بالكوفة
+> — رقم الكتاب 30181 · رقم الصفحة في الشاملة 255
+
+---
+
+## المستوى الثالث: صعب (٣٠٠ نقطة)
+
+### س١١ · جمع القرآن · ٣٠٠ نقطة
+وجد زيدُ بن ثابت آيتين من آخر سورة التوبة لم يجدهما مع غير رجلٍ واحد، فمَن هو؟
+- أ) خزيمة بن ثابت
+- ب) أبيّ بن كعب
+- ج) معاذ بن جبل
+
+**الجواب:** أ) خزيمة بن ثابت — تاريخ الخلفاء، ص٧٧.
+
+> حتى وجدت من سورة التوبة آيتين مع خزيمة بن ثابت لم أجدهما مع غيره
+> — رقم الكتاب 30181 · رقم الصفحة في الشاملة 75
+
+### س١٢ · عمر بن الخطّاب · ٣٠٠ نقطة
+ما نقشُ خاتم عمر بن الخطّاب؟
+- أ) آمنتُ بالذي خلق فسوّى
+- ب) كفى بالموت واعظًا يا عمر
+- ج) العزّة لله
+
+**الجواب:** ب) كفى بالموت واعظًا يا عمر — تاريخ الخلفاء، ص١٣٦.
+
+> وفي تهذيب المزني كان نقش خاتم عمر كفى بالموت واعظاً يا عمر
+> — رقم الكتاب 30181 · رقم الصفحة في الشاملة 134
+
+### س١٣ · عمر بن الخطّاب · ٣٠٠ نقطة
+مَن الذي أخّر مقامَ إبراهيم إلى موضعه اليوم، وكان ملصقًا بالبيت؟
+- أ) أبو بكر الصدّيق
+- ب) عثمان بن عفّان
+- ج) عمر بن الخطّاب
+
+**الجواب:** ج) عمر بن الخطّاب — تاريخ الخلفاء، ص١٣٧.
+
+> وهو الذي أخر مقام إبراهيم إلى موضعه اليوم وكان ملصقاً بالبيت
+> — رقم الكتاب 30181 · رقم الصفحة في الشاملة 135
+
+### س١٤ · عثمان بن عفّان · ٣٠٠ نقطة
+مَن أوّلُ خليفةٍ اتّخذ «صاحب شرطة»؟
+- أ) عمر بن الخطّاب
+- ب) عثمان بن عفّان
+- ج) معاوية بن أبي سفيان
+
+**الجواب:** ب) عثمان بن عفّان — تاريخ الخلفاء، ص١٦٥ (تتمّة فصل أوليّات عثمان).
+
+> وأول من اتخذ صاحب شرطة وأول من اتخذ المقصورة في المسجد
+> — رقم الكتاب 30181 · رقم الصفحة في الشاملة 163
+
+### س١٥ · عمر بن الخطّاب · ٣٠٠ نقطة
+عمرُ أوّلُ مَن ضرب في الخمر، فكم جلدة؟
+- أ) ثمانين
+- ب) أربعين
+- ج) مائة
+
+**الجواب:** أ) ثمانين — تاريخ الخلفاء، ص١٣٧ (فصل أوليّات عمر).
+
+> وأول من عاقب على الهجاء وأول من ضرب في الخمر ثمانين
+> — رقم الكتاب 30181 · رقم الصفحة في الشاملة 135
+
+---
+
+## مفتاح الأجوبة
+
+| السؤال | ١ | ٢ | ٣ | ٤ | ٥ | ٦ | ٧ | ٨ | ٩ | ١٠ | ١١ | ١٢ | ١٣ | ١٤ | ١٥ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| الجواب | ج | أ | ب | أ | ج | ب | ج | أ | ج | ب | أ | ب | ج | ب | أ |
+
+## كيف أُعدّت هذه الأسئلة
+
+- الخياراتُ الخاطئة من صنع الإعداد، لا من الكتاب؛ والكتابُ شاهدٌ للخيار الصحيح وحده.
+- كلُّ نصٍّ أعلاه قوبل بصفحته في الشاملة حرفًا بحرف (بوّابة الإيداع)، ومن المتن وحده لا من الحواشي، ولا ممّا زاده المحقّق بين معقوفين.
+- قُرئت من تاريخ الخلفاء: فصلُ «فوائد» في أوّل الكتاب (رقم الصفحة في الشاملة ٢١)، وذكرُ جمع القرآن وأوليّاتُ أبي بكر (٧٥–٧٧)، وآخرُ ترجمة عمر وأوليّاتُه (١٣٤–١٣٦)، وأوليّاتُ عثمان (١٦٢–١٦٣)، وأوّلُ ترجمة السفّاح (٢٥٤–٢٥٥). وبُحث في الكتاب كلّه عن ألفاظ «أمير المؤمنين» و«التاريخ» و«الأذان» و«مقام إبراهيم» و«صهيب» و«خاتم» و«مصحفا» و«صاحب شرطة» للتحقّق من أنّ الكتاب لا يحكي في هذه الوقائع قولًا آخر.
+- في أوليّات الخلفاء لم يُؤخذ إلّا ما اتّفق عليه موضعا الكتاب (فصلُ «فوائد» في أوّله، وفصلُ أوليّات كلّ خليفة).
+- اجتُنب ما حكى فيه الكتابُ أكثرَ من قول، ومنه: أوّلُ مَن اتّخذ بيت المال (نُسب في موضعٍ إلى أبي بكر، ونقل الكتابُ عن العسكريّ أنّه عمر)؛ ومَن سمّى عمرَ «أمير المؤمنين» (عديّ بن حاتم ولبيد، وقيل المغيرة، وقيل عمر نفسه)؛ وسنُّ عمر يوم وفاته (ستّة أقوال)؛ ومولدُ السفّاح («وقيل: سنة أربع»)؛ وما فُرض لأبي بكر من العطاء (روايتان مختلفتان)؛ وأوّلُ مَن عهد بالخلافة.
+
+</script>
+<script type="text/markdown" data-domain="الفقه">
+# مسابقة عائليّة — جولة تجريبيّة: الفقه الحنبليّ (العبادات)
+
+خمسة عشر سؤالًا: خمسةٌ سهلة (١٠٠ نقطة)، وخمسةٌ متوسّطة (٢٠٠)، وخمسةٌ صعبة (٣٠٠).
+لكلّ سؤالٍ ثلاثةُ خيارات، واحدٌ منها صحيح، وتحته نصُّ الكتاب الذي أُخذ منه الجواب بعزوه.
+
+## الكتب المستعملة
+
+| الكتاب | المؤلّف | المحقّق | رقم الكتاب في الشاملة |
+|---|---|---|---|
+| زاد المستقنع في اختصار المقنع | الحجّاويّ (ت ٩٦٨هـ) | عبد الرحمن بن علي العسكر | ١١٢٣٠ |
+| عمدة الفقه | ابن قدامة (ت ٦٢٠هـ) | أحمد محمد عزوز | ١١٣١٥ |
+| الروض المربع شرح زاد المستقنع (ط المؤيّد والرسالة) | البهوتيّ (ت ١٠٥١هـ) | المكتب العلميّ لمؤسّسة الرسالة | ١٦٧٩ |
+
+الكتب الثلاثة كلٌّ منها في مجلّدٍ واحد في الشاملة، فلا رقمَ جزءٍ لها. و«ص» هي الصفحة المطبوعة، وترقيمُها في الشاملة موافقٌ للمطبوع.
+وطوبق اسمُ كلّ مؤلّفٍ ومحقّقٍ على قائمة «بحث الوالدة/الكتب-والمؤلفون-المحظورون.md»، فلم يرد أحدٌ من هؤلاء الستّة (ثلاثة مؤلّفين وثلاثة محقّقين) في تلك القائمة. وطبعةُ الروض الأخرى (ط ركائز، رقم ١٤٧٦٥٨) لم تُستعمل.
+
+---
+
+## المستوى الأوّل: سهل (١٠٠ نقطة)
+
+### س١ · الطهارة · ١٠٠ نقطة
+كم عددُ فروض الوضوء؟
+- أ) أربعة
+- ب) ستّة
+- ج) عشرة
+
+**الجواب:** ب) ستّة — زاد المستقنع، ص٢٩.
+
+> فروضه ستة: غسل الوجه والفم والأنف منه وغسل اليدين ومسح الرأس
+> — رقم الكتاب 11230 · رقم الصفحة في الشاملة 9
+
+### س٢ · الصلاة · ١٠٠ نقطة
+إلى متى يمتدّ وقتُ صلاة الفجر؟
+- أ) إلى الزوال
+- ب) إلى ارتفاع الضحى
+- ج) إلى طلوع الشمس
+
+**الجواب:** ج) إلى طلوع الشمس — عمدة الفقه، ص٢٢.
+
+> ووقت الفجر من ذلك إلى طلوع الشمس
+> — رقم الكتاب 11315 · رقم الصفحة في الشاملة 19
+
+### س٣ · الزكاة · ١٠٠ نقطة
+ما مقدارُ زكاة الفطر؟
+- أ) صاع
+- ب) نصف صاع
+- ج) مُدّ
+
+**الجواب:** أ) صاع — عمدة الفقه، ص٣٨.
+
+> وقدر الفطرة صاع من البر أو الشعير
+> — رقم الكتاب 11315 · رقم الصفحة في الشاملة 49
+
+### س٤ · الصيام · ١٠٠ نقطة
+صائمٌ أكل ناسيًا أنّه صائم، فما حكمُ صومه؟
+- أ) فسد، وعليه القضاء
+- ب) فسد، وعليه القضاء والكفّارة
+- ج) لم يفسد صومه
+
+**الجواب:** ج) لم يفسد — زاد المستقنع، ص٨٢ (يفسد بالأكل عامدًا ذاكرًا، لا ناسيًا).
+
+> عامدا ذاكرا لصومه فسد لا ناسيا
+> — رقم الكتاب 11230 · رقم الصفحة في الشاملة 83
+
+### س٥ · الحجّ · ١٠٠ نقطة
+ما ميقاتُ أهل المدينة؟
+- أ) الجحفة
+- ب) يلملم
+- ج) ذو الحليفة
+
+**الجواب:** ج) ذو الحليفة — الروض المربع، ص٢٥٠.
+
+> وميقات أهل المدينة ذو الحليفة
+> — رقم الكتاب 1679 · رقم الصفحة في الشاملة 249
+
+---
+
+## المستوى الثاني: متوسّط (٢٠٠ نقطة)
+
+### س٦ · الطهارة · ٢٠٠ نقطة
+كيف تُغسل نجاسةُ الكلب؟
+- أ) سبعًا إحداهنّ بالتراب
+- ب) ثلاثًا منقية
+- ج) مرّةً واحدة
+
+**الجواب:** أ) سبعًا إحداهنّ بالتراب — عمدة الفقه، ص١٣.
+
+> وتغسل نجاسة الكلب والخنزير سبعا إحداهن بالتراب
+> — رقم الكتاب 11315 · رقم الصفحة في الشاملة 2
+
+### س٧ · الصلاة · ٢٠٠ نقطة
+كم جملةً في الإقامة؟
+- أ) خمس عشرة
+- ب) إحدى عشرة
+- ج) سبع عشرة
+
+**الجواب:** ب) إحدى عشرة — الروض المربع، ص٦٥.
+
+> (وهي) أي الإقامة (إحدى عشرة) جملة
+> — رقم الكتاب 1679 · رقم الصفحة في الشاملة 64
+
+### س٨ · الزكاة · ٢٠٠ نقطة
+ما أقلُّ عددٍ من الإبل تجب فيه الزكاة، وما الواجبُ فيه؟
+- أ) خمس، وفيها شاة
+- ب) عشر، وفيها شاة
+- ج) ثلاثون، وفيها بنت مخاض
+
+**الجواب:** أ) خمس، وفيها شاة — عمدة الفقه، ص٣٥.
+
+> الإبل ولا شيء فيها حتى تبلغ خمسا فيجب فيها شاة
+> — رقم الكتاب 11315 · رقم الصفحة في الشاملة 43
+
+### س٩ · الصيام · ٢٠٠ نقطة
+بكم شاهدٍ يُفطر الناسُ (يثبت هلالُ شوّال)؟
+- أ) بعدلٍ واحد
+- ب) بعدلَين
+- ج) بثلاثة عدول
+
+**الجواب:** ب) بعدلَين — عمدة الفقه، ص٤١.
+
+> ولا يفطر إلا بشهادة عدلين
+> — رقم الكتاب 11315 · رقم الصفحة في الشاملة 54
+
+### س١٠ · الحجّ · ٢٠٠ نقطة
+ما أشهرُ الحجّ؟
+- أ) ذو القعدة وذو الحجّة والمحرّم
+- ب) رمضان وشوّال وذو القعدة
+- ج) شوّال وذو القعدة وعشرٌ من ذي الحجّة
+
+**الجواب:** ج) — عمدة الفقه، ص٤٥.
+
+> وأشهر الحج شوال وذو القعدة وعشر من ذي الحجة
+> — رقم الكتاب 11315 · رقم الصفحة في الشاملة 62
+
+---
+
+## المستوى الثالث: صعب (٣٠٠ نقطة)
+
+### س١١ · الطهارة · ٣٠٠ نقطة
+القلّتان تقارب كم رطلًا بالرطل الدمشقيّ؟
+- أ) ثلاثين رطلًا
+- ب) مئةً وثمانية أرطال
+- ج) ثلاثمئة رطل
+
+**الجواب:** ب) مئةً وثمانية أرطال — عمدة الفقه، ص١٣.
+
+> والقلتان ما قارب مائة وثمانية أرطال بالدمشقي
+> — رقم الكتاب 11315 · رقم الصفحة في الشاملة 2
+
+### س١٢ · الصلاة · ٣٠٠ نقطة
+الصلاة في أوّل الوقت أفضل، إلّا في موضعين، ما هما؟
+- أ) العشاء الآخرة، والظهر في شدّة الحرّ
+- ب) الفجر والمغرب
+- ج) العصر والعشاء
+
+**الجواب:** أ) — عمدة الفقه، ص٢٢.
+
+> والصلاة في أول الوقت أفضل إلا في العشاء الآخرة وفي شدة الحر في الظهر
+> — رقم الكتاب 11315 · رقم الصفحة في الشاملة 19
+
+### س١٣ · الزكاة · ٣٠٠ نقطة
+ما نصابُ الذهب، وكم يجب فيه؟
+- أ) مئتا مثقال، وفيها خمسة مثاقيل
+- ب) أربعون مثقالًا، وفيها مثقال
+- ج) عشرون مثقالًا، وفيها نصف مثقال
+
+**الجواب:** ج) عشرون مثقالًا، وفيها نصف مثقال — عمدة الفقه، ص٣٧.
+
+> ولا في الذهب حتى يبلغ عشرين مثقالا فيجب فيها نصف مثقال
+> — رقم الكتاب 11315 · رقم الصفحة في الشاملة 46
+
+### س١٤ · الصيام · ٣٠٠ نقطة
+أيُّ هؤلاء الثلاثة صومُه صحيح؟
+- أ) من أكل شاكًّا في طلوع الفجر
+- ب) من أكل شاكًّا في غروب الشمس
+- ج) من أكل يظنّه ليلًا فبان نهارًا
+
+**الجواب:** أ) — زاد المستقنع، ص٨٢ (والخياران الآخران نصّ الكتابُ نفسُه على أنّ صومهما لا يصحّ).
+
+> ومن أكل شاكا في طلوع فجر صح صومه لا إن أكل شاكا في غروب الشمس أو معتقدا أنه ليل فبان نهارا
+> — رقم الكتاب 11230 · رقم الصفحة في الشاملة 83
+
+### س١٥ · الحجّ · ٣٠٠ نقطة
+من جاوز الميقاتَ غيرَ مُحرِم، ثمّ رجع فأحرم من الميقات، فما عليه؟
+- أ) عليه دم
+- ب) لا دم عليه
+- ج) عليه صيامُ ثلاثة أيّام
+
+**الجواب:** ب) لا دم عليه — عمدة الفقه، ص٤٥.
+
+> وإن جاوزه غير محرم رجع فأحرم من الميقات ولا دم عليه
+> — رقم الكتاب 11315 · رقم الصفحة في الشاملة 62
+
+---
+
+## مفتاح الأجوبة
+
+| السؤال | ١ | ٢ | ٣ | ٤ | ٥ | ٦ | ٧ | ٨ | ٩ | ١٠ | ١١ | ١٢ | ١٣ | ١٤ | ١٥ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| الجواب | ب | ج | أ | ج | ج | أ | ب | أ | ب | ج | ب | أ | ج | أ | ب |
+
+## كيف أُعدّت هذه الأسئلة
+
+- الخياراتُ الخاطئة من صنع الإعداد، لا من الكتب؛ والكتابُ شاهدٌ للخيار الصحيح وحده.
+- كلُّ نصٍّ أعلاه قوبل بصفحته في الشاملة حرفًا بحرف (بوّابة الإيداع)، ومن المتن وحده لا من الحواشي.
+- «بلا خلاف» هنا معناه: مسائلُ ذكرها الكتابُ حكمًا واحدًا دون أن يحكي فيها روايةً أخرى أو وجهًا. ولم يُفحص كلُّ كتب المذهب لإثبات عدم الخلاف.
+- اجتُنبت مسائلُ ظهر فيها اختلافُ العبارة بين الكتب الثلاثة، كعدد واجبات الصلاة، والسعي (عدّه عمدة الفقه من الواجبات).
+- لم يُستعمل شيءٌ من أقسام العقيدة وعلوم القرآن والسيرة والتاريخ والرقائق.
+
+</script>
+
+<script>
+(async()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=s=>parseInt(String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),10)||0;
+const LET=['أ','ب','ج','د'];
+
+// قراءة ملفات المجالات
+function parseDomain(name,md){
+  const books=[];
+  md.split('\n').forEach(l=>{if(/^\|/.test(l)&&!/^\|\s*-|الكتاب\s*\|/.test(l)){const c=l.split('|').map(x=>x.trim()).filter(Boolean);if(c.length>=2)books.push({t:c[0],a:c[1]})}});
+  const qs=[];
+  md.split(/^### /m).slice(1).forEach((blk,i)=>{
+    const lines=blk.split('\n');const head=lines[0].split('·').map(x=>x.trim());
+    const value=num(head[head.length-1]);const topic=head.length>2?head[1]:'';
+    let text='',opts=[],ans=-1,src='',quote=[],ref='';
+    for(const raw of lines.slice(1)){const l=raw.trim();if(!l||l==='---')continue;
+      let m;
+      if(m=l.match(/^-\s*([أبجد])\)\s*(.*)$/)){opts.push(m[2]);continue}
+      if(m=l.match(/^\*\*الجواب:\*\*\s*([أبجد])\)\s*(.*)$/)){ans=LET.indexOf(m[1]);const p=m[2].split('—');src=(p.length>1?p.slice(1).join(' '):p[0]).trim().replace(/\.$/,'');continue}
+      if(/^>\s*—/.test(l)){ref=l.replace(/^>\s*—\s*/,'');continue}
+      if(/^>/.test(l)){quote.push(l.replace(/^>\s*/,''));continue}
+      if(/^#/.test(l))break;
+      if(!opts.length&&!text)text=l;
+    }
+    if(text&&opts.length&&ans>=0&&value)qs.push({id:name+'#'+(i+1),dom:name,topic,value,text,opts,ans,src,quote:quote.join(' '),ref});
+  });
+  qs.forEach(q=>{const k=q.src.split('،')[0].trim();const b=books.find(b=>b.t.startsWith(k))||books.find(b=>b.t.includes(k));q.author=b?b.a:''});
+  return qs;
+}
+// ترتيب أعمدة اللوحة؛ المجال الذي لم تصل أسئلته يظهر عمودًا فارغًا «قريبًا»
+const ORDER=['الفقه','القرآن وعلومه','التفسير وغريب القرآن','السيرة النبوية','الصحابة','العقيدة','الحديث','قصص الأنبياء','الأذكار والآداب','التاريخ الإسلامي'];
+// ملفات المجالات المرفوعة مع الصفحة (مجلد q)
+const FILES=[['القرآن وعلومه','q/quran.md'],['التفسير وغريب القرآن','q/tafsir.md'],['السيرة النبوية','q/seerah.md'],['الصحابة','q/sahabah.md'],['العقيدة','q/aqeedah.md'],['الحديث','q/hadith.md'],['قصص الأنبياء','q/anbiya.md'],['الأذكار والآداب','q/adhkar.md'],['التاريخ الإسلامي','q/tarikh.md']];
+const EMB=[...document.querySelectorAll('script[type="text/markdown"]')].map(s=>s.dataset.domain);const EXTRA=await Promise.all(FILES.filter(([n])=>!EMB.includes(n)).map(([n,u])=>fetch(u).then(r=>r.ok?r.text():'').catch(()=>'').then(t=>({name:n,text:t}))));
+const LOADED=[...[...document.querySelectorAll('script[type="text/markdown"]')].map(s=>({name:s.dataset.domain,text:s.textContent})),...EXTRA].map(d=>({name:d.name,qs:parseDomain(d.name,d.text)})).filter(d=>d.qs.length);
+const DOMAINS=LOADED;
+const COLS=[...ORDER.map(n=>LOADED.find(d=>d.name===n)||{name:n,qs:[]}),...LOADED.filter(d=>!ORDER.includes(d.name))];
+const ALL={};DOMAINS.forEach(d=>d.qs.forEach(q=>ALL[q.id]=q));
+const total=Object.keys(ALL).length;
+
+// الحالة والحفظ
+const KEY='family-quiz-v1';
+let S={players:[],used:{},hist:[],timer:0,started:false,open:null,sel:{},shown:{},limit:0,quota:null,sess:{}};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.players))S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const score=pid=>S.hist.filter(h=>h.p===pid).reduce((a,h)=>a+h.v,0);
+const pname=pid=>(S.players.find(p=>p.id===pid)||{}).name||'';
+// حد الجلسة: يقسم العدد بالتساوي على الدرجات، والزيادة للأسهل
+const LV=[100,200,300];
+const quotaFor=n=>{if(!n)return null;const b=Math.floor(n/3),r=n%3;return {100:b+(r>0?1:0),200:b+(r>1?1:0),300:b}};
+const sessCount=v=>Object.keys(S.sess||{}).filter(k=>ALL[k]&&ALL[k].value===v).length;
+const lvlLeft=v=>S.quota?Math.max(0,S.quota[v]-sessCount(v)):Infinity;
+const seenCount=()=>Object.keys(S.used).filter(k=>ALL[k]).length;
+let pendingDel=null,toastT;
+function toast(t){$('toast').textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').textContent='',4000)}
+
+// المتسابقون
+function renderSetup(){
+  $('setupList').innerHTML=S.players.map(p=>`<li>${esc(p.name)}${S.started?`<span class="pts">${score(p.id)}</span>`:''}<button class="x${pendingDel===p.id?' warn':''}" data-del="${p.id}" aria-label="حذف ${esc(p.name)}">${pendingDel===p.id?'تأكيد الحذف':'×'}</button></li>`).join('');
+  $('setupEmpty').hidden=S.players.length>=2;
+  $('timerSel').value=String(S.timer);
+  $('limSel').value=String(S.limit||0);$('limSel').disabled=S.started;
+  const qf=quotaFor(S.limit);
+  $('limInfo').textContent=S.started?'عدد أسئلة الجلسة يتغير من «ابدأ جلسة جديدة».':qf?`التوزيع: ${qf[100]} من فئة 100، و${qf[200]} من 200، و${qf[300]} من 300، والمجالات حرة.`:'';
+  const seen=seenCount();
+  $('seenInfo').textContent=seen?`انطرح ${seen} من ${total} سؤالًا في الجلسات السابقة، ولن تتكرر حتى تخلص كلها.`:'';
+  $('resetSeen').hidden=!seen||S.started;
+  $('startBtn').hidden=S.started;$('closeSetup').hidden=!S.started;
+}
+$('addForm').addEventListener('submit',e=>{e.preventDefault();const n=$('nameIn').value.trim();if(!n)return;
+  if(S.players.some(p=>p.name===n)){$('nameIn').select();return}
+  S.players.push({id:'p'+Date.now().toString(36),name:n});$('nameIn').value='';save();renderSetup();renderChips();$('nameIn').focus()});
+$('setupList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;
+  if(S.started&&score(id)!==0&&pendingDel!==id){pendingDel=id;renderSetup();return}
+  S.players=S.players.filter(p=>p.id!==id);S.hist=S.hist.filter(h=>h.p!==id);pendingDel=null;save();renderSetup();renderChips()});
+$('timerSel').addEventListener('change',e=>{S.timer=+e.target.value;save()});
+$('limSel').addEventListener('change',e=>{S.limit=+e.target.value;save();renderSetup()});
+$('resetSeen').addEventListener('click',()=>{S.used={};save();renderSetup();toast('رجعت كل الأسئلة')});
+$('startBtn').addEventListener('click',()=>{if(S.players.length<1){$('nameIn').focus();return}
+  const unused=total-seenCount(),qf=quotaFor(S.limit),short=qf&&LV.some(v=>Object.values(ALL).filter(q=>q.value===v&&!S.used[q.id]).length<qf[v]);if(unused===0||(S.limit&&unused<S.limit)||short){S.used={};toast('الأسئلة الباقية ما تكفي، فرجعت كل الأسئلة من جديد')}
+  S.started=true;S.quota=quotaFor(S.limit);S.sess={};S.endSeen=false;save();show()});
+$('closeSetup').addEventListener('click',()=>{pendingDel=null;show()});
+$('playersBtn').addEventListener('click',()=>{$('setup').hidden=false;$('tip').hidden=false;$('game').hidden=true;renderSetup();scrollTo(0,0)});
+
+// اللوحة والنقاط
+function renderChips(){
+  const sc=S.players.map(p=>score(p.id)),mx=Math.max(...sc,0);
+  $('chips').innerHTML=S.players.map((p,i)=>`<div class="chip${mx>0&&sc[i]===mx?' lead':''}"><small>${esc(p.name)}</small><b>${sc[i]}</b></div>`).join('');
+  const last=S.hist[S.hist.length-1];$('undoBtn').disabled=!last;
+  $('undoBtn').textContent=last?`تراجع (${last.v} لـ${pname(last.p)})`:'تراجع';
+}
+function renderBoard(){
+  let open=0;
+  $('board').innerHTML=COLS.map(d=>`<div class="col"><h3>${esc(d.name)}</h3>${d.qs.length?LV.map((v,li)=>{const all=d.qs.filter(q=>q.value===v);if(!all.length)return '';const n=all.filter(q=>!S.used[q.id]).length,ok=lvlLeft(v)>0,on=n&&ok;if(on)open++;return `<button class="tile l${li+1}${on?'':' gone'}" data-d="${esc(d.name)}" data-v="${v}" ${on?'':'disabled'}><b>${v}</b>${!n?'<i>(خلصت)</i>':!ok?'<i>(اكتملت)</i>':S.quota?'':`<i>(باقي ${n})</i>`}</button>`}).join(''):'<div class="soon">قريبًا</div>'}</div>`).join('');
+  $('quota').hidden=!S.quota;
+  if(S.quota)$('quota').innerHTML='<span style="border:0;background:none">المتبقي في الجلسة:</span>'+LV.map(v=>`<span class="${lvlLeft(v)?'':'done'}"><b>${lvlLeft(v)}</b> أسئلة من فئة ${v}</span>`).join('');
+  const left=S.quota?LV.reduce((a,v)=>a+lvlLeft(v),0):total-seenCount();
+  $('left').textContent=S.quota?`باقي ${left} من ${S.limit} سؤالًا في هذه الجلسة`:left?`باقي ${left} من ${total} سؤالًا`:'انتهت الأسئلة كلها';
+  if((!left||!open)&&!S.open&&!S.endSeen){S.endSeen=true;save();showEnd('انتهت الجلسة',true)}
+}
+function showEnd(t,fin){const r=S.players.map(p=>({n:p.name,s:score(p.id)})).sort((a,b)=>b.s-a.s);
+  if(fin&&r.length&&r[0].s>0){const w=r.filter(x=>x.s===r[0].s).map(x=>x.n);t+=w.length>1?` · تعادل: ${w.join(' و')}`:` · الفائز: ${w[0]} 🎉`}
+  $('endTitle').textContent=t;$('rank').innerHTML=r.map(x=>`<li><span>${esc(x.n)}</span><span>${x.s}</span></li>`).join('');$('endBox').hidden=false;$('endBox').scrollIntoView({block:'nearest'})}
+$('resBtn').addEventListener('click',()=>showEnd('النتائج حتى الآن'));
+$('hideEnd').addEventListener('click',()=>$('endBox').hidden=true);
+$('fsBtn').addEventListener('click',()=>{try{if(document.fullscreenElement){document.exitFullscreen()}else{(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)}}catch(e){toast('ملء الشاشة غير متاح في هذا المتصفح')}});
+if(!document.documentElement.requestFullscreen&&!document.documentElement.webkitRequestFullscreen)$('fsBtn').hidden=true;
+document.addEventListener('fullscreenchange',()=>{$('fsBtn').textContent=document.fullscreenElement?'خروج من ملء الشاشة':'ملء الشاشة'});
+$('board').addEventListener('click',e=>{const t=e.target.closest('[data-d]');if(!t)return;const v=+t.dataset.v,d=COLS.find(c=>c.name===t.dataset.d);const pool=d?d.qs.filter(q=>q.value===v&&!S.used[q.id]):[];if(pool.length)openQ(pool[Math.floor(Math.random()*pool.length)].id)});
+$('undoBtn').addEventListener('click',()=>{const h=S.hist.pop();if(!h)return;save();renderChips();toast(`أُلغيت ${h.v} نقطة من ${pname(h.p)}`);if(S.open)renderAward()});
+let newArm=false;
+$('newBtn').addEventListener('click',()=>{if(!newArm){newArm=true;$('newBtn').textContent='اضغط مرة ثانية للتأكيد: تصفير النقاط وبدء جلسة بأسئلة جديدة';setTimeout(()=>{newArm=false;$('newBtn').textContent='ابدأ جلسة جديدة'},4000);return}
+  newArm=false;$('newBtn').textContent='ابدأ جلسة جديدة';S.sess={};S.quota=null;S.hist=[];S.sel={};S.shown={};S.endSeen=false;S.started=false;save();$('endBox').hidden=true;show()});
+
+// شاشة السؤال
+let tLeft=0,tRun=false,tInt=null;
+function openQ(id){const q=ALL[id];if(!q)return;S.open=id;S.used[id]=true;S.sess[id]=true;save();
+  $('qtag').textContent=`${q.dom} · ${q.value}`;
+  $('qtext').textContent=q.text;renderOpts();renderAward();$('qv').hidden=false;$('qv').scrollTop=0;document.body.style.overflow='hidden';
+  startTimer(S.timer)}
+function renderOpts(){const q=ALL[S.open],sh=S.shown[S.open],sel=S.sel[S.open];
+  $('opts').innerHTML=q.opts.map((o,i)=>`<button class="opt${sh&&i===q.ans?' ok':sh&&i===sel?' no':!sh&&i===sel?' sel':''}" data-o="${i}"><span>${LET[i]}</span>${esc(o)}</button>`).join('');
+  $('revealBtn').hidden=!!sh;$('ans').hidden=!sh;
+  if(sh&&q.topic)$('qtag').textContent=`${q.dom} · ${q.topic} · ${q.value}`;
+  if(sh)$('ans').innerHTML=`<div class="src">الجواب: ${LET[q.ans]}) ${esc(q.opts[q.ans])}</div><details class="more"><summary>المصدر</summary><div>${esc(q.src)}</div>${q.author?`<div class="auth">المؤلف: ${esc(q.author)}</div>`:''}${q.quote?`<blockquote>${esc(q.quote)}</blockquote>`:''}${q.ref?`<div class="ref">${esc(q.ref.replace(/—/g,'،'))}</div>`:''}</details>`}
+function renderAward(){const id=S.open;$('awg').innerHTML=S.players.map(p=>`<button class="${S.hist.some(h=>h.q===id&&h.p===p.id)?'on':''}" data-p="${p.id}">${esc(p.name)}</button>`).join('')}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||S.shown[S.open])return;const i=+b.dataset.o;S.sel[S.open]=S.sel[S.open]===i?null:i;save();renderOpts()});
+$('revealBtn').addEventListener('click',()=>{S.shown[S.open]=true;save();stopTimer();renderOpts();setTimeout(()=>{try{$('awg').scrollIntoView({block:'end',behavior:'smooth'})}catch(e){}},50)});
+$('awg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const pid=b.dataset.p,q=ALL[S.open];
+  const k=S.hist.findIndex(h=>h.q===q.id&&h.p===pid);
+  if(k>=0){S.hist.splice(k,1);toast(`أُلغيت ${q.value} نقطة من ${pname(pid)}`)}else{S.hist.push({p:pid,v:q.value,q:q.id});toast(`+${q.value} لـ${pname(pid)}`)}
+  save();renderAward();renderChips()});
+function closeQ(){stopTimer();S.open=null;save();$('qv').hidden=true;document.body.style.overflow='';renderBoard();renderChips()}
+$('backBtn').addEventListener('click',closeQ);
+$('returnQ').addEventListener('click',()=>{const id=S.open;if(S.hist.some(h=>h.q===id))return toast('رُصدت نقاط لهذا السؤال، ألغها أولًا');delete S.used[id];delete S.sess[id];delete S.sel[id];delete S.shown[id];closeQ()});
+
+// المؤقت
+function drawT(){$('tnum').textContent=tLeft;$('timer').classList.toggle('over',tLeft===0);$('tpause').textContent=tRun?'إيقاف':(tLeft===0?'انتهى':'تشغيل')}
+function startTimer(sec){stopTimer();$('timer').hidden=!sec;if(!sec)return;tLeft=sec;tRun=true;drawT();tInt=setInterval(tick,1000)}
+function tick(){if(!tRun)return;tLeft--;if(tLeft<=0){tLeft=0;tRun=false;clearInterval(tInt);beep();try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}drawT()}
+function stopTimer(){tRun=false;clearInterval(tInt);if(!$('timer').hidden)drawT()}
+$('tpause').addEventListener('click',()=>{if(tLeft===0)return;tRun=!tRun;clearInterval(tInt);if(tRun)tInt=setInterval(tick,1000);drawT()});
+$('treset').addEventListener('click',()=>startTimer(S.timer));
+let AC;function beep(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=660;g.gain.value=.15;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.5)}catch(e){}}
+document.addEventListener('click',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}},{once:true});
+
+function show(){const play=S.started&&S.players.length;
+  $('setup').hidden=!!play;$('game').hidden=!play;$('tip').hidden=!!play;
+  if(play){renderChips();renderBoard();if(S.open&&ALL[S.open]){const id=S.open;S.open=id;$('qtag').textContent='';openQ(id)}}else renderSetup()}
+$('subline').textContent=`${total} سؤالًا من المكتبة الشاملة`;
+show();
+})();
+</script>
+<style>
+@media (min-width:1200px){
+body{font-size:20px}
+.wrap{max-width:1720px}
+h1{font-size:52px}
+.sub,.vdate{font-size:20px}.vname{font-size:20px;padding:4px 18px}
+.board{column-gap:28px;row-gap:12px}
+.col h3{font-size:26px;min-height:84px}
+.tile{min-height:84px}.tile b{font-size:38px}.tile i{font-size:17px}
+.soon{min-height:84px;font-size:20px}
+.tip{font-size:19px;max-width:760px}.setup{max-width:760px}.setup h2{font-size:26px}
+.chip{padding:8px 14px}.chip b{font-size:44px}.chip small{font-size:20px}
+.tools .btn{font-size:17px;min-height:48px}
+.left,.lnk{font-size:18px}
+.qin{max-width:1360px}
+.tag{font-size:22px;padding:6px 18px}
+.timer b{font-size:48px}.timer{font-size:20px}
+.qcard{padding:28px}
+.qtext{font-size:44px;line-height:1.45}
+.opt{font-size:32px;min-height:88px;border-radius:20px;padding:14px 22px}
+.reveal{font-size:28px;min-height:76px}
+.ans{font-size:24px;padding:18px 22px}.ans blockquote{font-size:32px}.ans .ref,.ans .auth{font-size:18px}
+.aw p{font-size:20px}.awg{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.awg button{font-size:24px;min-height:68px}
+.next{font-size:24px;min-height:70px}
+.rank li{font-size:24px}.end h2{font-size:32px}.rank{max-width:560px}
+}
+</style>
+</body>
+</html>
