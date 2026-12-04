@@ -74,6 +74,7 @@ h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:6px 0 4px;color:var(--
   <p class="empty" id="setupEmpty">أضف اسمين على الأقل ثم ابدأ.</p>
   <div class="row"><label for="timerSel">المؤقت</label><select id="timerSel"><option value="0">بلا مؤقت</option><option value="15">15 ثانية</option><option value="30">30 ثانية</option><option value="45">45 ثانية</option><option value="60">دقيقة</option></select></div>
   <div class="row"><label for="limSel">عدد أسئلة الجلسة</label><select id="limSel"><option value="0">بلا حد</option><option value="10">10 أسئلة</option><option value="20">20 سؤالًا</option><option value="30">30 سؤالًا</option><option value="40">40 سؤالًا</option><option value="50">50 سؤالًا</option><option value="60">60 سؤالًا</option><option value="70">70 سؤالًا</option><option value="80">80 سؤالًا</option></select></div>
+  <div class="row"><label for="optSel">خيارات الأجوبة</label><select id="optSel"><option value="show">تظهر مع السؤال</option><option value="hide">مخفية حتى أضغط زر</option></select></div>
   <p class="empty" id="limInfo"></p>
   <p class="empty" id="seenInfo"></p><button class="lnk" id="resetSeen" hidden>أرجع كل الأسئلة من جديد</button>
   <div class="row" style="margin-top:16px"><button class="btn pri" id="startBtn" style="flex:1">ابدأ المسابقة</button><button class="btn" id="closeSetup" hidden>رجوع للوحة</button></div>
@@ -165,6 +166,7 @@ h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:6px 0 4px;color:var(--
     <div class="qcard">
       <p class="qtext" id="qtext"></p>
       <div id="opts"></div>
+      <button class="reveal" id="optBtn" style="margin-bottom:10px" hidden>إظهار الخيارات</button>
       <button class="reveal" id="revealBtn">إظهار الجواب</button>
       <div class="ans" id="ans" hidden></div>
       <div class="aw"><p>رصد الدرجة: اضغط على اسم من أجاب صح</p><div class="awg" id="awg"></div></div>
@@ -1558,7 +1560,7 @@ const total=Object.keys(ALL).length;
 
 // الحالة والحفظ
 const KEY='family-quiz-v1';
-let S={players:[],used:{},hist:[],timer:0,started:false,open:null,sel:{},shown:{},limit:0,quota:null,sess:{}};
+let S={players:[],used:{},hist:[],timer:0,started:false,open:null,sel:{},shown:{},limit:0,quota:null,sess:{},optMode:'show',optOn:{}};
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.players))S=Object.assign(S,v)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const score=pid=>S.hist.filter(h=>h.p===pid).reduce((a,h)=>a+h.v,0);
@@ -1577,6 +1579,7 @@ function renderSetup(){
   $('setupList').innerHTML=S.players.map(p=>`<li>${esc(p.name)}${S.started?`<span class="pts">${score(p.id)}</span>`:''}<button class="x${pendingDel===p.id?' warn':''}" data-del="${p.id}" aria-label="حذف ${esc(p.name)}">${pendingDel===p.id?'تأكيد الحذف':'×'}</button></li>`).join('');
   $('setupEmpty').hidden=S.players.length>=2;
   $('timerSel').value=String(S.timer);
+  $('optSel').value=S.optMode==='hide'?'hide':'show';
   $('limSel').value=String(S.limit||0);$('limSel').disabled=S.started;
   const qf=quotaFor(S.limit);
   $('limInfo').textContent=S.started?'عدد أسئلة الجلسة يتغير من «ابدأ جلسة جديدة».':qf?`التوزيع: ${qf[100]} من فئة 100، و${qf[200]} من 200، و${qf[300]} من 300، والمجالات حرة.`:'';
@@ -1592,6 +1595,7 @@ $('setupList').addEventListener('click',e=>{const b=e.target.closest('[data-del]
   if(S.started&&score(id)!==0&&pendingDel!==id){pendingDel=id;renderSetup();return}
   S.players=S.players.filter(p=>p.id!==id);S.hist=S.hist.filter(h=>h.p!==id);pendingDel=null;save();renderSetup();renderChips()});
 $('timerSel').addEventListener('change',e=>{S.timer=+e.target.value;save()});
+$('optSel').addEventListener('change',e=>{S.optMode=e.target.value;save()});
 $('limSel').addEventListener('change',e=>{S.limit=+e.target.value;save();renderSetup()});
 $('resetSeen').addEventListener('click',()=>{S.used={};save();renderSetup();toast('رجعت كل الأسئلة')});
 $('startBtn').addEventListener('click',()=>{if(S.players.length<1){$('nameIn').focus();return}
@@ -1628,7 +1632,7 @@ $('board').addEventListener('click',e=>{const t=e.target.closest('[data-d]');if(
 $('undoBtn').addEventListener('click',()=>{const h=S.hist.pop();if(!h)return;save();renderChips();toast(`أُلغيت ${h.v} نقطة من ${pname(h.p)}`);if(S.open)renderAward()});
 let newArm=false;
 $('newBtn').addEventListener('click',()=>{if(!newArm){newArm=true;$('newBtn').textContent='اضغط مرة ثانية للتأكيد: تصفير النقاط وبدء جلسة بأسئلة جديدة';setTimeout(()=>{newArm=false;$('newBtn').textContent='ابدأ جلسة جديدة'},4000);return}
-  newArm=false;$('newBtn').textContent='ابدأ جلسة جديدة';S.sess={};S.quota=null;S.hist=[];S.sel={};S.shown={};S.endSeen=false;S.started=false;save();$('endBox').hidden=true;show()});
+  newArm=false;$('newBtn').textContent='ابدأ جلسة جديدة';S.sess={};S.quota=null;S.hist=[];S.sel={};S.shown={};S.optOn={};S.endSeen=false;S.started=false;save();$('endBox').hidden=true;show()});
 
 // شاشة السؤال
 let tLeft=0,tRun=false,tInt=null;
@@ -1638,11 +1642,13 @@ function openQ(id){const q=ALL[id];if(!q)return;S.open=id;S.used[id]=true;S.sess
   startTimer(S.timer)}
 function renderOpts(){const q=ALL[S.open],sh=S.shown[S.open],sel=S.sel[S.open];
   $('opts').innerHTML=q.opts.map((o,i)=>`<button class="opt${sh&&i===q.ans?' ok':sh&&i===sel?' no':!sh&&i===sel?' sel':''}" data-o="${i}"><span>${LET[i]}</span>${esc(o)}</button>`).join('');
+  S.optOn=S.optOn||{};const hideO=S.optMode==='hide'&&!S.optOn[S.open]&&!sh;$('opts').hidden=hideO;$('optBtn').hidden=!hideO;
   $('revealBtn').hidden=!!sh;$('ans').hidden=!sh;
   if(sh&&q.topic)$('qtag').textContent=`${q.dom} · ${q.topic} · ${q.value}`;
   if(sh)$('ans').innerHTML=`<div class="src">الجواب: ${LET[q.ans]}) ${esc(q.opts[q.ans])}</div><details class="more"><summary>المصدر</summary><div>${esc(q.src)}</div>${q.author?`<div class="auth">المؤلف: ${esc(q.author)}</div>`:''}${q.quote?`<blockquote>${esc(q.quote)}</blockquote>`:''}${q.ref?`<div class="ref">${esc(q.ref.replace(/—/g,'،'))}</div>`:''}</details>`}
 function renderAward(){const id=S.open;$('awg').innerHTML=S.players.map(p=>`<button class="${S.hist.some(h=>h.q===id&&h.p===p.id)?'on':''}" data-p="${p.id}">${esc(p.name)}</button>`).join('')}
 $('opts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||S.shown[S.open])return;const i=+b.dataset.o;S.sel[S.open]=S.sel[S.open]===i?null:i;save();renderOpts()});
+$('optBtn').addEventListener('click',()=>{S.optOn=S.optOn||{};S.optOn[S.open]=true;save();renderOpts()});
 $('revealBtn').addEventListener('click',()=>{S.shown[S.open]=true;save();stopTimer();renderOpts();setTimeout(()=>{try{$('awg').scrollIntoView({block:'end',behavior:'smooth'})}catch(e){}},50)});
 $('awg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const pid=b.dataset.p,q=ALL[S.open];
   const k=S.hist.findIndex(h=>h.q===q.id&&h.p===pid);
@@ -1650,7 +1656,7 @@ $('awg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b
   save();renderAward();renderChips()});
 function closeQ(){stopTimer();S.open=null;save();$('qv').hidden=true;document.body.style.overflow='';renderBoard();renderChips()}
 $('backBtn').addEventListener('click',closeQ);
-$('returnQ').addEventListener('click',()=>{const id=S.open;if(S.hist.some(h=>h.q===id))return toast('رُصدت نقاط لهذا السؤال، ألغها أولًا');delete S.used[id];delete S.sess[id];delete S.sel[id];delete S.shown[id];closeQ()});
+$('returnQ').addEventListener('click',()=>{const id=S.open;if(S.hist.some(h=>h.q===id))return toast('رُصدت نقاط لهذا السؤال، ألغها أولًا');delete S.used[id];delete S.sess[id];delete S.sel[id];delete S.shown[id];if(S.optOn)delete S.optOn[id];closeQ()});
 
 // المؤقت
 function drawT(){$('tnum').textContent=tLeft;$('timer').classList.toggle('over',tLeft===0);$('tpause').textContent=tRun?'إيقاف':(tLeft===0?'انتهى':'تشغيل')}
