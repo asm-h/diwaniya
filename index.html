@@ -74,6 +74,7 @@ h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:6px 0 4px;color:var(--
   <p class="empty" id="setupEmpty">أضف اسمين على الأقل ثم ابدأ.</p>
   <div class="row"><label for="timerSel">المؤقت</label><select id="timerSel"><option value="0">بلا مؤقت</option><option value="15">15 ثانية</option><option value="30">30 ثانية</option><option value="45">45 ثانية</option><option value="60">دقيقة</option></select></div>
   <div class="row"><label for="limSel">عدد أسئلة الجلسة</label><select id="limSel"><option value="0">بلا حد</option><option value="10">10 أسئلة</option><option value="20">20 سؤالًا</option><option value="30">30 سؤالًا</option><option value="40">40 سؤالًا</option><option value="50">50 سؤالًا</option><option value="60">60 سؤالًا</option><option value="70">70 سؤالًا</option><option value="80">80 سؤالًا</option></select></div>
+  <div class="row"><label for="distSel">توزيع الأسئلة على المجالات</label><select id="distSel"><option value="free">حر</option><option value="equal">بالتساوي</option></select></div>
   <div class="row"><label for="optSel">خيارات الأجوبة</label><select id="optSel"><option value="show">تظهر مع السؤال</option><option value="hide">مخفية حتى أضغط زر</option></select></div>
   <p class="empty" id="limInfo"></p>
   <p class="empty" id="seenInfo"></p><button class="lnk" id="resetSeen" hidden>أرجع كل الأسئلة من جديد</button>
@@ -106,7 +107,8 @@ h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:6px 0 4px;color:var(--
 .board{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 @media (min-width:700px){.board{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}}
 .col{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:6px}
-.col h3{margin:0;min-height:58px;display:flex;align-items:center;justify-content:center;line-height:1.3;background:var(--teal);color:light-dark(#fff,#0c1518);border-radius:12px;text-align:center;padding:4px 6px;font-size:16px}
+.col h3 small{display:block;font-size:12px;font-weight:400;opacity:.85}
+.col h3{flex-direction:column;margin:0;min-height:58px;display:flex;align-items:center;justify-content:center;line-height:1.3;background:var(--teal);color:light-dark(#fff,#0c1518);border-radius:12px;text-align:center;padding:4px 6px;font-size:16px}
 .lvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;margin-bottom:8px}
 .tile{min-height:58px;width:100%;border-radius:12px;border:1.5px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;transition:transform .15s}
 .tile:active{transform:scale(.96)}
@@ -1560,7 +1562,7 @@ const total=Object.keys(ALL).length;
 
 // الحالة والحفظ
 const KEY='family-quiz-v1';
-let S={players:[],used:{},hist:[],timer:0,started:false,open:null,sel:{},shown:{},limit:0,quota:null,sess:{},optMode:'show',optOn:{}};
+let S={players:[],used:{},hist:[],timer:0,started:false,open:null,sel:{},shown:{},limit:0,quota:null,sess:{},optMode:'show',optOn:{},dist:'free',cap:null};
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.players))S=Object.assign(S,v)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const score=pid=>S.hist.filter(h=>h.p===pid).reduce((a,h)=>a+h.v,0);
@@ -1568,6 +1570,9 @@ const pname=pid=>(S.players.find(p=>p.id===pid)||{}).name||'';
 // حد الجلسة: يقسم العدد بالتساوي على الدرجات، والزيادة للأسهل
 const LV=[100,200,300];
 const quotaFor=n=>{if(!n)return null;const b=Math.floor(n/3),r=n%3;return {100:b+(r>0?1:0),200:b+(r>1?1:0),300:b}};
+const capFor=n=>n?Math.ceil(n/DOMAINS.length):null;
+const domUsed=d=>Object.keys(S.sess||{}).filter(k=>ALL[k]&&ALL[k].dom===d).length;
+const domLeft=d=>S.cap?Math.max(0,S.cap-domUsed(d)):Infinity;
 const sessCount=v=>Object.keys(S.sess||{}).filter(k=>ALL[k]&&ALL[k].value===v).length;
 const lvlLeft=v=>S.quota?Math.max(0,S.quota[v]-sessCount(v)):Infinity;
 const seenCount=()=>Object.keys(S.used).filter(k=>ALL[k]).length;
@@ -1581,8 +1586,9 @@ function renderSetup(){
   $('timerSel').value=String(S.timer);
   $('optSel').value=S.optMode==='hide'?'hide':'show';
   $('limSel').value=String(S.limit||0);$('limSel').disabled=S.started;
-  const qf=quotaFor(S.limit);
-  $('limInfo').textContent=S.started?'عدد أسئلة الجلسة يتغير من «ابدأ جلسة جديدة».':qf?`التوزيع: ${qf[100]} من فئة 100، و${qf[200]} من 200، و${qf[300]} من 300، والمجالات حرة.`:'';
+  $('distSel').value=S.dist==='equal'?'equal':'free';$('distSel').disabled=S.started;
+  const qf=quotaFor(S.limit),cf=S.dist==='equal'?capFor(S.limit):null;
+  $('limInfo').textContent=S.started?'عدد الأسئلة وتوزيعها يتغيران من «ابدأ جلسة جديدة».':cf?`التوزيع: ${cf===1?'سؤال واحد':cf===2?'سؤالان':cf+' أسئلة'} من كل مجال، والدرجة يختارها المتسابق.`:S.dist==='equal'?'التوزيع بالتساوي يعمل إذا حددت عدد أسئلة الجلسة.':qf?`التوزيع: ${qf[100]} من فئة 100، و${qf[200]} من 200، و${qf[300]} من 300، والمجالات حرة.`:'';
   const seen=seenCount();
   $('seenInfo').textContent=seen?`انطرح ${seen} من ${total} سؤالًا في الجلسات السابقة، ولن تتكرر حتى تخلص كلها.`:'';
   $('resetSeen').hidden=!seen||S.started;
@@ -1596,11 +1602,12 @@ $('setupList').addEventListener('click',e=>{const b=e.target.closest('[data-del]
   S.players=S.players.filter(p=>p.id!==id);S.hist=S.hist.filter(h=>h.p!==id);pendingDel=null;save();renderSetup();renderChips()});
 $('timerSel').addEventListener('change',e=>{S.timer=+e.target.value;save()});
 $('optSel').addEventListener('change',e=>{S.optMode=e.target.value;save()});
+$('distSel').addEventListener('change',e=>{S.dist=e.target.value;save();renderSetup()});
 $('limSel').addEventListener('change',e=>{S.limit=+e.target.value;save();renderSetup()});
 $('resetSeen').addEventListener('click',()=>{S.used={};save();renderSetup();toast('رجعت كل الأسئلة')});
 $('startBtn').addEventListener('click',()=>{if(S.players.length<1){$('nameIn').focus();return}
-  const unused=total-seenCount(),qf=quotaFor(S.limit),short=qf&&LV.some(v=>Object.values(ALL).filter(q=>q.value===v&&!S.used[q.id]).length<qf[v]);if(unused===0||(S.limit&&unused<S.limit)||short){S.used={};toast('الأسئلة الباقية ما تكفي، فرجعت كل الأسئلة من جديد')}
-  S.started=true;S.quota=quotaFor(S.limit);S.sess={};S.endSeen=false;save();show()});
+  const unused=total-seenCount(),qf=quotaFor(S.limit),cf=S.dist==='equal'?capFor(S.limit):null,short=cf?DOMAINS.some(d=>d.qs.filter(q=>!S.used[q.id]).length<cf):qf&&LV.some(v=>Object.values(ALL).filter(q=>q.value===v&&!S.used[q.id]).length<qf[v]);if(unused===0||(S.limit&&unused<S.limit)||short){S.used={};toast('الأسئلة الباقية ما تكفي، فرجعت كل الأسئلة من جديد')}
+  S.started=true;S.cap=cf;S.quota=cf?null:quotaFor(S.limit);S.sess={};S.endSeen=false;save();show()});
 $('closeSetup').addEventListener('click',()=>{pendingDel=null;show()});
 $('playersBtn').addEventListener('click',()=>{$('setup').hidden=false;$('tip').hidden=false;$('game').hidden=true;renderSetup();scrollTo(0,0)});
 
@@ -1613,11 +1620,12 @@ function renderChips(){
 }
 function renderBoard(){
   let open=0;
-  $('board').innerHTML=COLS.map(d=>`<div class="col"><h3>${esc(d.name)}</h3>${d.qs.length?LV.map((v,li)=>{const all=d.qs.filter(q=>q.value===v);if(!all.length)return '';const n=all.filter(q=>!S.used[q.id]).length,ok=lvlLeft(v)>0,on=n&&ok;if(on)open++;return `<button class="tile l${li+1}${on?'':' gone'}" data-d="${esc(d.name)}" data-v="${v}" ${on?'':'disabled'}><b>${v}</b>${!n?'<i>(خلصت)</i>':!ok?'<i>(اكتملت)</i>':S.quota?'':`<i>(باقي ${n})</i>`}</button>`}).join(''):'<div class="soon">قريبًا</div>'}</div>`).join('');
+  $('board').innerHTML=COLS.map(d=>`<div class="col"><h3>${esc(d.name)}${S.cap&&d.qs.length?`<small>باقي ${domLeft(d.name)}</small>`:''}</h3>${d.qs.length?LV.map((v,li)=>{const all=d.qs.filter(q=>q.value===v);if(!all.length)return '';const n=all.filter(q=>!S.used[q.id]).length,ok=lvlLeft(v)>0&&domLeft(d.name)>0,on=n&&ok;if(on)open++;return `<button class="tile l${li+1}${on?'':' gone'}" data-d="${esc(d.name)}" data-v="${v}" ${on?'':'disabled'}><b>${v}</b>${!n?'<i>(خلصت)</i>':!ok?'<i>(اكتملت)</i>':S.quota||S.cap?'':`<i>(باقي ${n})</i>`}</button>`}).join(''):'<div class="soon">قريبًا</div>'}</div>`).join('');
   $('quota').hidden=!S.quota;
   if(S.quota)$('quota').innerHTML='<span style="border:0;background:none">المتبقي في الجلسة:</span>'+LV.map(v=>`<span class="${lvlLeft(v)?'':'done'}"><b>${lvlLeft(v)}</b> أسئلة من فئة ${v}</span>`).join('');
-  const left=S.quota?LV.reduce((a,v)=>a+lvlLeft(v),0):total-seenCount();
-  $('left').textContent=S.quota?`باقي ${left} من ${S.limit} سؤالًا في هذه الجلسة`:left?`باقي ${left} من ${total} سؤالًا`:'انتهت الأسئلة كلها';
+  const sessN=Object.keys(S.sess||{}).filter(k=>ALL[k]).length;
+  const left=S.cap?Math.max(0,S.limit-sessN):S.quota?LV.reduce((a,v)=>a+lvlLeft(v),0):total-seenCount();
+  $('left').textContent=S.quota||S.cap?`باقي ${left} من ${S.limit} سؤالًا في هذه الجلسة`:left?`باقي ${left} من ${total} سؤالًا`:'انتهت الأسئلة كلها';
   if((!left||!open)&&!S.open&&!S.endSeen){S.endSeen=true;save();showEnd('انتهت الجلسة',true)}
 }
 function showEnd(t,fin){const r=S.players.map(p=>({n:p.name,s:score(p.id)})).sort((a,b)=>b.s-a.s);
@@ -1632,7 +1640,7 @@ $('board').addEventListener('click',e=>{const t=e.target.closest('[data-d]');if(
 $('undoBtn').addEventListener('click',()=>{const h=S.hist.pop();if(!h)return;save();renderChips();toast(`أُلغيت ${h.v} نقطة من ${pname(h.p)}`);if(S.open)renderAward()});
 let newArm=false;
 $('newBtn').addEventListener('click',()=>{if(!newArm){newArm=true;$('newBtn').textContent='اضغط مرة ثانية للتأكيد: تصفير النقاط وبدء جلسة بأسئلة جديدة';setTimeout(()=>{newArm=false;$('newBtn').textContent='ابدأ جلسة جديدة'},4000);return}
-  newArm=false;$('newBtn').textContent='ابدأ جلسة جديدة';S.sess={};S.quota=null;S.hist=[];S.sel={};S.shown={};S.optOn={};S.endSeen=false;S.started=false;save();$('endBox').hidden=true;show()});
+  newArm=false;$('newBtn').textContent='ابدأ جلسة جديدة';S.sess={};S.quota=null;S.cap=null;S.hist=[];S.sel={};S.shown={};S.optOn={};S.endSeen=false;S.started=false;save();$('endBox').hidden=true;show()});
 
 // شاشة السؤال
 let tLeft=0,tRun=false,tInt=null;
