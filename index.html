@@ -3319,10 +3319,16 @@ $('timerSel').addEventListener('change',e=>{S.timer=+e.target.value;save()});
 $('optSel').addEventListener('change',e=>{S.optMode=e.target.value;save()});
 $('distSel').addEventListener('change',e=>{S.dist=e.target.value;save();renderSetup()});
 $('limSel').addEventListener('change',e=>{S.limit=+e.target.value;save();renderSetup()});
-$('resetSeen').addEventListener('click',()=>{S.used={};save();renderSetup();toast('رجعت كل الأسئلة')});
+let rsArm=false;$('resetSeen').addEventListener('click',()=>{if(!rsArm){rsArm=true;$('resetSeen').textContent='متأكد؟ اضغط مرة ثانية، وبيرجع كل الأسئلة المطروحة';setTimeout(()=>{rsArm=false;$('resetSeen').textContent='أرجع كل الأسئلة من جديد'},5000);return}rsArm=false;$('resetSeen').textContent='أرجع كل الأسئلة من جديد';S.used={};save();renderSetup();toast('رجعت كل الأسئلة')});
 $('startBtn').addEventListener('click',()=>{if(S.players.length<1){$('nameIn').focus();return}if(!domsOk())return;
-  const SD=SELD(),unused=selUnused(),qf=quotaFor(S.limit),cf=S.dist==='equal'?capFor(S.limit):null,short=cf?SD.some(d=>domUnused(d)<cf):qf&&LV.some(v=>SD.flatMap(d=>d.qs).filter(q=>q.value===v&&!S.used[q.id]).length<qf[v]);if(unused===0||(S.limit&&unused<S.limit)||short){SD.forEach(d=>d.qs.forEach(q=>delete S.used[q.id]));toast('أسئلة المجالات المختارة ما تكفي، فرجعت أسئلتها من جديد')}
-  S.started=true;S.cap=cf;S.quota=cf?null:quotaFor(S.limit);S.sess={};S.endSeen=false;save();show()});
+  // لا يُمسح سجل الأسئلة المطروحة تلقائيًا أبدًا: إذا قلّت الأسئلة الباقية تُختصر الجلسة بقدرها
+  const SD=SELD(),unused=selUnused(),cf=S.dist==='equal'?capFor(S.limit):null;let qf=quotaFor(S.limit);
+  if(unused===0){toast('أسئلة المجالات المختارة كلها انطرحت. اختر مجالات ثانية');return}
+  let fit=S.limit;
+  if(qf){const av={};LV.forEach(v=>av[v]=SD.reduce((a,d)=>a+d.qs.filter(q=>q.value===v&&!S.used[q.id]).length,0));let need=0;LV.forEach(v=>{if(av[v]<qf[v]){need+=qf[v]-av[v];qf[v]=av[v]}});LV.forEach(v=>{const add=Math.min(need,av[v]-qf[v]);if(add>0){qf[v]+=add;need-=add}});fit=qf[100]+qf[200]+qf[300]}
+  else if(cf){fit=SD.reduce((a,d)=>a+Math.min(cf,domUnused(d)),0)}
+  if(S.limit&&fit<S.limit)toast(`الباقي في المجالات المختارة يكفي ${fit} سؤالًا، فصارت الجلسة ${fit}`);
+  S.started=true;S.cap=cf;S.quota=cf?null:qf;S.slim=S.limit?Math.min(S.limit,fit):0;S.sess={};S.endSeen=false;save();show()});
 $('closeSetup').addEventListener('click',()=>{if(!domsOk())return;pendingDel=null;if(S.cap)S.cap=capFor(S.limit);save();show()});
 $('playersBtn').addEventListener('click',()=>{$('setup').hidden=false;$('tip').hidden=false;$('game').hidden=true;renderSetup();scrollTo(0,0)});
 
@@ -3339,8 +3345,8 @@ function renderBoard(){
   $('quota').hidden=!S.quota;
   if(S.quota)$('quota').innerHTML='<span style="border:0;background:none">المتبقي في الجلسة:</span>'+LV.map(v=>`<span class="${lvlLeft(v)?'':'done'}"><b>${lvlLeft(v)}</b> أسئلة من فئة ${v}</span>`).join('');
   const sessN=Object.keys(S.sess||{}).filter(k=>ALL[k]).length;
-  const left=S.cap?Math.max(0,S.limit-sessN):S.quota?LV.reduce((a,v)=>a+lvlLeft(v),0):selUnused();
-  $('left').textContent=S.quota||S.cap?`باقي ${left} من ${S.limit} سؤالًا في هذه الجلسة`:left?`باقي ${left} من ${selTotal()} سؤالًا في المجالات المختارة`:'انتهت أسئلة المجالات المختارة';
+  const left=S.cap?Math.max(0,(S.slim||S.limit)-sessN):S.quota?LV.reduce((a,v)=>a+lvlLeft(v),0):selUnused();
+  $('left').textContent=S.quota||S.cap?`باقي ${left} من ${S.slim||S.limit} سؤالًا في هذه الجلسة`:left?`باقي ${left} من ${selTotal()} سؤالًا في المجالات المختارة`:'انتهت أسئلة المجالات المختارة';
   if((!left||!open)&&!S.open&&!S.endSeen){S.endSeen=true;save();showEnd('انتهت الجلسة',true)}
 }
 function showEnd(t,fin){const r=S.players.map(p=>({n:p.name,s:score(p.id)})).sort((a,b)=>b.s-a.s);
@@ -3395,7 +3401,7 @@ function show(){const play=S.started&&S.players.length;
   $('setup').hidden=!!play;$('game').hidden=!play;$('tip').hidden=!!play;
   if(play){renderChips();renderBoard();if(S.open&&ALL[S.open]){const id=S.open;S.open=id;$('qtag').textContent='';openQ(id)}}else renderSetup()}
 // فحص التحديث: غيّر رقم BUILD مع كل تعديل يُرفع، فتجلب الصفحة نسختها الأحدث تلقائيًا
-const BUILD='2026-12-05-2';
+const BUILD='2026-12-06-1';
 function checkUpdate(){if(S.open)return;try{fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{const m=h.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;let k='upd-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}).catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 checkUpdate();
