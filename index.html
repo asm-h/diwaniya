@@ -54,6 +54,7 @@ h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:6px 0 4px;color:var(--
 .row label{color:var(--mut);font-size:15px}
 .row select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
 .empty{color:var(--mut);font-size:14px;margin:10px 0}
+.acct{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.arow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px}.arow b{color:var(--teal)}.addrow .pin{flex:0 0 110px;text-align:center}#syncInfo{margin:4px 0 0}
 .doms{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.dhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.dhead h3{margin:0;font-size:17px}#domCount{font-size:14px;color:var(--mut)}#domCount.bad{color:var(--bad)}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
 .dom{min-height:58px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;font-weight:500;font-size:15px;line-height:1.3;text-align:center}
@@ -74,6 +75,11 @@ h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:6px 0 4px;color:var(--
 <li>أدر الجوال بالعرض، فتظهر اللوحة كاملة في شاشة واحدة.</li>
 </ol></aside>
 <section class="setup" id="setup" hidden>
+  <div class="acct" id="acct">
+   <div id="acctOut"><h2>حسابك</h2><p class="empty">ادخل باسمك ورقم سري من 4 أرقام. وإذا فتحت المسابقة بنفس الاسم والرقم في أي جوال، يتزامن سجل الأسئلة المطروحة بينها.</p>
+   <form class="addrow" id="acctForm"><input id="acctName" placeholder="اسم المستخدم" maxlength="30" autocomplete="off"><input id="acctPin" class="pin" placeholder="الرقم السري" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"><button class="btn pri" type="submit">دخول</button></form></div>
+   <div id="acctIn" hidden><div class="arow"><span>مسجّل باسم <b id="acctLbl"></b></span><button class="lnk" id="acctOutBtn" type="button">خروج</button></div><p class="empty" id="syncInfo"></p></div>
+  </div>
   <h2>المتسابقون</h2>
   <form class="addrow" id="addForm"><input id="nameIn" placeholder="اكتب اسم المتسابق" maxlength="20" autocomplete="off"><button class="btn pri" type="submit">إضافة</button></form>
   <ul class="plist" id="setupList"></ul>
@@ -87,7 +93,7 @@ h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:6px 0 4px;color:var(--
   <div class="dgrid" id="domGrid"></div>
   <div class="row"><button class="btn" id="domRand" type="button">اختيار عشوائي</button><button class="btn ghost" id="domClear" type="button">إلغاء الكل</button></div></div>
   <p class="empty" id="seenInfo"></p><button class="lnk" id="resetSeen" hidden>أرجع كل الأسئلة من جديد</button>
-  <details class="xfer"><summary>نقل سجل الأسئلة بين الجوالات</summary>
+  <details class="xfer" hidden><summary>نقل سجل الأسئلة بين الجوالات</summary>
   <p class="empty">إذا لعبتم من جوال ثاني: انسخ الكود منه، والصقه هنا، فتنعلّم أسئلته عندك إنها انطرحت.</p>
   <div class="row"><button class="btn" id="expBtn" type="button">نسخ سجل الأسئلة</button></div>
   <input id="expOut" readonly hidden>
@@ -3297,7 +3303,7 @@ function renderSetup(){
   $('seenInfo').textContent=seen?`انطرح ${seen} من ${total} سؤالًا في الجلسات السابقة، ولن تتكرر حتى تخلص كلها.`:'';
   $('resetSeen').hidden=!seen||S.started;
   $('startBtn').hidden=S.started;$('closeSetup').hidden=!S.started;
-  renderDoms();
+  renderDoms();renderSync();
 }
 function renderDoms(){const s=selDoms(),n=s.length;
   $('domGrid').innerHTML=DORD.map(d=>{const u=domUnused(d),on=s.includes(d.name);return `<button type="button" class="dom${on?' on':''}" data-dom="${esc(d.name)}" ${!u&&!on?'disabled':''} aria-pressed="${on}">${esc(d.name)}<small>${u?`باقي ${u}`:'خلصت أسئلته'}</small></button>`}).join('');
@@ -3319,7 +3325,7 @@ $('timerSel').addEventListener('change',e=>{S.timer=+e.target.value;save()});
 $('optSel').addEventListener('change',e=>{S.optMode=e.target.value;save()});
 $('distSel').addEventListener('change',e=>{S.dist=e.target.value;save();renderSetup()});
 $('limSel').addEventListener('change',e=>{S.limit=+e.target.value;save();renderSetup()});
-let rsArm=false;$('resetSeen').addEventListener('click',()=>{if(!rsArm){rsArm=true;$('resetSeen').textContent='متأكد؟ اضغط مرة ثانية، وبيرجع كل الأسئلة المطروحة';setTimeout(()=>{rsArm=false;$('resetSeen').textContent='أرجع كل الأسئلة من جديد'},5000);return}rsArm=false;$('resetSeen').textContent='أرجع كل الأسئلة من جديد';S.used={};save();renderSetup();toast('رجعت كل الأسئلة')});
+let rsArm=false;$('resetSeen').addEventListener('click',()=>{if(!rsArm){rsArm=true;$('resetSeen').textContent='متأكد؟ اضغط مرة ثانية، وبيرجع كل الأسئلة المطروحة';setTimeout(()=>{rsArm=false;$('resetSeen').textContent='أرجع كل الأسئلة من جديد'},5000);return}rsArm=false;$('resetSeen').textContent='أرجع كل الأسئلة من جديد';if(S.acct){post({k:S.acct.k,reset:true}).then(d=>{S.syncE=d.e||0;S.used={};S.pendRm=[];save();renderSetup();toast('رجعت كل الأسئلة في كل الجوالات')}).catch(()=>toast('ما قدرت أوصل للحساب، جرّب بعد شوي'));return}S.used={};save();renderSetup();toast('رجعت كل الأسئلة')});
 $('startBtn').addEventListener('click',()=>{if(S.players.length<1){$('nameIn').focus();return}if(!domsOk())return;
   // لا يُمسح سجل الأسئلة المطروحة تلقائيًا أبدًا: إذا قلّت الأسئلة الباقية تُختصر الجلسة بقدرها
   const SD=SELD(),unused=selUnused(),cf=S.dist==='equal'?capFor(S.limit):null;let qf=quotaFor(S.limit);
@@ -3365,7 +3371,7 @@ $('newBtn').addEventListener('click',()=>{if(!newArm){newArm=true;$('newBtn').te
 
 // شاشة السؤال
 let tLeft=0,tRun=false,tInt=null;
-function openQ(id){const q=ALL[id];if(!q)return;S.open=id;S.used[id]=true;S.sess[id]=true;save();
+function openQ(id){const q=ALL[id];if(!q)return;S.open=id;S.used[id]=true;S.sess[id]=true;save();syncSoon();
   $('qtag').textContent=`${q.dom} · ${q.value}`;
   $('qtext').textContent=q.text;renderOpts();renderAward();$('qv').hidden=false;$('qv').scrollTop=0;document.body.style.overflow='hidden';
   startTimer(S.timer)}
@@ -3385,7 +3391,7 @@ $('awg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b
   save();renderAward();renderChips()});
 function closeQ(){stopTimer();S.open=null;save();$('qv').hidden=true;document.body.style.overflow='';renderBoard();renderChips()}
 $('backBtn').addEventListener('click',closeQ);
-$('returnQ').addEventListener('click',()=>{const id=S.open;if(S.hist.some(h=>h.q===id))return toast('رُصدت نقاط لهذا السؤال، ألغها أولًا');delete S.used[id];delete S.sess[id];delete S.sel[id];delete S.shown[id];if(S.optOn)delete S.optOn[id];closeQ()});
+$('returnQ').addEventListener('click',()=>{const id=S.open;if(S.hist.some(h=>h.q===id))return toast('رُصدت نقاط لهذا السؤال، ألغها أولًا');delete S.used[id];delete S.sess[id];delete S.sel[id];delete S.shown[id];if(S.optOn)delete S.optOn[id];(S.pendRm=S.pendRm||[]).push(id);syncSoon();closeQ()});
 
 // المؤقت
 function drawT(){$('tnum').textContent=tLeft;$('timer').classList.toggle('over',tLeft===0);$('tpause').textContent=tRun?'إيقاف':(tLeft===0?'انتهى':'تشغيل')}
@@ -3401,7 +3407,7 @@ function show(){const play=S.started&&S.players.length;
   $('setup').hidden=!!play;$('game').hidden=!play;$('tip').hidden=!!play;
   if(play){renderChips();renderBoard();if(S.open&&ALL[S.open]){const id=S.open;S.open=id;$('qtag').textContent='';openQ(id)}}else renderSetup()}
 // فحص التحديث: غيّر رقم BUILD مع كل تعديل يُرفع، فتجلب الصفحة نسختها الأحدث تلقائيًا
-const BUILD='2026-12-06-1';
+const BUILD='2026-12-07-1';
 function checkUpdate(){if(S.open)return;try{fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{const m=h.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;let k='upd-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}).catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 checkUpdate();
@@ -3411,8 +3417,37 @@ function expCode(){const n=IDS.length,bytes=new Uint8Array(Math.ceil(n/8));IDS.f
 function impCode(c){const m=String(c).trim().match(/^D(\d+)-([A-Za-z0-9_-]+)$/);if(!m)return -1;const LIST=+m[1]===IDS.length?IDS:+m[1]===LEGACY.length?LEGACY:null;if(!LIST)return -2;let b=m[2].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';let s;try{s=atob(b)}catch(e){return -1}let k=0;LIST.forEach((id,i)=>{const x=s.charCodeAt(i>>3)||0;if(x&(1<<(i&7))&&!S.used[id]){S.used[id]=true;if(ALL[id])k++}});save();return k}
 $('expBtn').addEventListener('click',()=>{const c=expCode(),o=$('expOut');o.value=c;o.hidden=false;o.select();try{navigator.clipboard.writeText(c).then(()=>toast('انسخ الكود، أرسله للجوال الثاني'),()=>toast('انسخ الكود من الخانة'))}catch(e){toast('انسخ الكود من الخانة')}$('expBtn').textContent=`تم، فيه ${seenCount()} سؤالًا`});
 $('impForm').addEventListener('submit',e=>{e.preventDefault();const k=impCode($('impIn').value);if(k===-1){toast('الكود غير صحيح، تأكد إنك نسخته كامل');return}if(k===-2){toast('الكود من إصدار مختلف من المسابقة');return}$('impIn').value='';renderSetup();toast(k?`أُضيف ${k} سؤالًا للسجل، وما راح تتكرر`:'كل أسئلة الكود مسجلة عندك من قبل')});
+// حفظ التقدم باسم المستخدم: يتزامن سجل الأسئلة المطروحة عبر خدمة Apps Script في حساب قوقل للمالك
+const SYNC='https://script.google.com/macros/s/AKfycbwgto5rgYgCgKzbrGEsH8sRharJFuKs7kqODXCSP6m16JfhldxWvTry0ec9PYNeOJXLHw/exec';
+function post(b){return fetch(SYNC,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b)}).then(r=>r.json())}
+const fnvHex=s=>{let h=2166136261;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(16).padStart(8,'0')};
+async function keyOf(u,p){const s='diwaniya|'+u.trim()+'|'+p;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32)}catch(e){return [0,1,2,3].map(i=>fnvHex(i+s)).join('')}}
+let syncing=false,syncAgain=false,syncT;
+function syncSoon(){if(!S.acct)return;clearTimeout(syncT);syncT=setTimeout(syncNow,800)}
+function renderSync(){const a=S.acct;$('acctOut').hidden=!!a;$('acctIn').hidden=!a;if(!a)return;$('acctLbl').textContent=a.u;
+  $('syncInfo').textContent=S.syncErr?'ما فيه اتصال الحين، وبيتزامن السجل أول ما يرجع النت.':S.lastSync?`آخر مزامنة ${new Date(S.lastSync).toLocaleTimeString('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit'})}، والمطروح ${seenCount()} سؤالًا.`:'جاري المزامنة...'}
+function refreshAfterSync(){renderSync();if(!$('setup').hidden)renderSetup();else if(!S.open&&!$('game').hidden)renderBoard()}
+async function syncNow(){if(!S.acct)return;if(syncing){syncAgain=true;return}syncing=true;
+  try{const rm=(S.pendRm||[]).slice();const d=await post({k:S.acct.k,e:S.syncE||0,used:Object.keys(S.used).filter(k=>ALL[k]),remove:rm});
+    if(d&&Array.isArray(d.used)){let again=false;
+      if((d.e||0)>(S.syncE||0)){S.used={};if(S.open){S.used[S.open]=true;again=true}}
+      d.used.forEach(x=>S.used[x]=true);S.pendRm=(S.pendRm||[]).filter(x=>!rm.includes(x));
+      S.syncE=d.e||0;S.lastSync=Date.now();S.syncErr=false;save();refreshAfterSync();if(again)syncAgain=true}
+    else{S.syncErr=true;renderSync()}
+  }catch(e){S.syncErr=true;renderSync()}
+  syncing=false;if(syncAgain){syncAgain=false;syncNow()}}
+$('acctForm').addEventListener('submit',async e=>{e.preventDefault();const u=$('acctName').value.trim(),p=$('acctPin').value.trim();
+  if(u.length<2)return toast('اكتب اسم المستخدم');if(!/^\d{4}$/.test(p))return toast('الرقم السري 4 أرقام');
+  const k=await keyOf(u,p);toast('جاري الدخول...');
+  try{const d=await fetch(SYNC+'?k='+k).then(r=>r.json());if(!d||!Array.isArray(d.used))throw 0;
+    S.acct={u,k};S.syncE=d.e||0;S.pendRm=[];const before=seenCount();d.used.forEach(x=>S.used[x]=true);save();$('acctPin').value='';
+    toast(`أهلًا ${u}، صار المطروح ${seenCount()} سؤالًا`+(before&&seenCount()>before?' بعد دمج سجل الجوالين':''));renderSetup();syncNow()}
+  catch(x){toast('ما قدرت أوصل للحساب، تأكد من النت وجرّب مرة ثانية')}});
+$('acctOutBtn').addEventListener('click',()=>{S.acct=null;S.lastSync=0;save();renderSetup();toast('خرجت من الحساب، والسجل باقي في هذا الجوال')});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});
+setInterval(()=>{if(document.visibilityState==='visible')syncNow()},30000);
 $('subline').textContent=`${total} سؤالًا من المكتبة الشاملة`;
-show();
+show();syncNow();
 })();
 </script>
 <style>
