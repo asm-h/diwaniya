@@ -77,7 +77,7 @@ h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:6px 0 4px;color:var(--
 <section class="setup" id="setup" hidden>
   <div class="acct" id="acct">
    <div id="acctOut"><h2>حسابك</h2><p class="empty">ادخل باسمك ورقم سري من 4 أرقام. وإذا فتحت المسابقة بنفس الاسم والرقم في أي جوال، يتزامن سجل الأسئلة المطروحة بينها.</p>
-   <form class="addrow" id="acctForm"><input id="acctName" placeholder="اسم المستخدم" maxlength="30" autocomplete="off"><input id="acctPin" class="pin" placeholder="الرقم السري" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"><button class="btn pri" type="submit">دخول</button></form></div>
+   <form class="addrow" id="acctForm"><input id="acctName" placeholder="اسم المستخدم" maxlength="30" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><input id="acctPin" class="pin" placeholder="الرقم السري" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"><button class="btn pri" type="submit">دخول</button></form></div>
    <div id="acctIn" hidden><div class="arow"><span>مسجّل باسم <b id="acctLbl"></b></span><button class="lnk" id="acctOutBtn" type="button">خروج</button></div><p class="empty" id="syncInfo"></p></div>
   </div>
   <h2>المتسابقون</h2>
@@ -3407,7 +3407,7 @@ function show(){const play=S.started&&S.players.length;
   $('setup').hidden=!!play;$('game').hidden=!play;$('tip').hidden=!!play;
   if(play){renderChips();renderBoard();if(S.open&&ALL[S.open]){const id=S.open;S.open=id;$('qtag').textContent='';openQ(id)}}else renderSetup()}
 // فحص التحديث: غيّر رقم BUILD مع كل تعديل يُرفع، فتجلب الصفحة نسختها الأحدث تلقائيًا
-const BUILD='2026-12-07-1';
+const BUILD='2026-12-11-1';
 function checkUpdate(){if(S.open)return;try{fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{const m=h.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;let k='upd-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}).catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 checkUpdate();
@@ -3421,7 +3421,9 @@ $('impForm').addEventListener('submit',e=>{e.preventDefault();const k=impCode($(
 const SYNC='https://script.google.com/macros/s/AKfycbwgto5rgYgCgKzbrGEsH8sRharJFuKs7kqODXCSP6m16JfhldxWvTry0ec9PYNeOJXLHw/exec';
 function post(b){return fetch(SYNC,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b)}).then(r=>r.json())}
 const fnvHex=s=>{let h=2166136261;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(16).padStart(8,'0')};
-async function keyOf(u,p){const s='diwaniya|'+u.trim()+'|'+p;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32)}catch(e){return [0,1,2,3].map(i=>fnvHex(i+s)).join('')}}
+// الاسم لا يفرّق بين الحروف الكبيرة والصغيرة ولا بين صور الألف والتاء المربوطة والياء
+const normName=u=>u.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase().replace(/[\u0640\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+async function keyOf(u,p,raw){const s='diwaniya|'+(raw?u.trim():normName(u))+'|'+p;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32)}catch(e){return [0,1,2,3].map(i=>fnvHex(i+s)).join('')}}
 let syncing=false,syncAgain=false,syncT;
 function syncSoon(){if(!S.acct)return;clearTimeout(syncT);syncT=setTimeout(syncNow,800)}
 function renderSync(){const a=S.acct;$('acctOut').hidden=!!a;$('acctIn').hidden=!a;if(!a)return;$('acctLbl').textContent=a.u;
@@ -3438,8 +3440,9 @@ async function syncNow(){if(!S.acct)return;if(syncing){syncAgain=true;return}syn
   syncing=false;if(syncAgain){syncAgain=false;syncNow()}}
 $('acctForm').addEventListener('submit',async e=>{e.preventDefault();const u=$('acctName').value.trim(),p=$('acctPin').value.trim();
   if(u.length<2)return toast('اكتب اسم المستخدم');if(!/^\d{4}$/.test(p))return toast('الرقم السري 4 أرقام');
-  const k=await keyOf(u,p);toast('جاري الدخول...');
+  const k=await keyOf(u,p),cap=s=>s.trim().charAt(0).toUpperCase()+s.trim().slice(1).toLowerCase(),olds=[...new Set([await keyOf(u,p,true),await keyOf(cap(u),p,true),await keyOf(u.trim().toLowerCase(),p,true)])].filter(x=>x!==k);toast('جاري الدخول...');
   try{const d=await fetch(SYNC+'?k='+k).then(r=>r.json());if(!d||!Array.isArray(d.used))throw 0;
+    for(const ko of olds){try{const o=await fetch(SYNC+'?k='+ko).then(r=>r.json());if(o&&Array.isArray(o.used))o.used.forEach(x=>S.used[x]=true)}catch(x){}}
     S.acct={u,k};S.syncE=d.e||0;S.pendRm=[];const before=seenCount();d.used.forEach(x=>S.used[x]=true);save();$('acctPin').value='';
     toast(`أهلًا ${u}، صار المطروح ${seenCount()} سؤالًا`+(before&&seenCount()>before?' بعد دمج سجل الجوالين':''));renderSetup();syncNow()}
   catch(x){toast('ما قدرت أوصل للحساب، تأكد من النت وجرّب مرة ثانية')}});
